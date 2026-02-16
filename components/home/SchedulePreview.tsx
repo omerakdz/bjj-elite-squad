@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { SCHEDULE } from "@/lib/constants";
+import { adjustScheduleForRamadan } from "@/lib/utils";
 import { Container } from "../Shared/Container";
 import { Section } from "../Shared/Section";
 import { Heading } from "../Shared/Heading";
@@ -13,8 +14,14 @@ export function SchedulePreview() {
     const dayNames = ["Zondag", "Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag"];
     const currentDayName = dayNames[today];
 
+    // Adjust schedule for Ramadan if needed
+    const adjustedSchedule = SCHEDULE.map(day => ({
+        ...day,
+        sessions: adjustScheduleForRamadan(day.sessions)
+    }));
+
     // Filter out days with no sessions and take first 3
-    const upcomingDays = SCHEDULE.filter(day => day.sessions.length > 0).slice(0, 3);
+    const upcomingDays = adjustedSchedule.filter(day => day.sessions.length > 0).slice(0, 3);
 
     const getTypeColor = (type: string) => {
         switch (type.toLowerCase()) {

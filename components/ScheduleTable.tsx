@@ -1,6 +1,7 @@
 "use client";
 
 import { SCHEDULE } from "@/lib/constants";
+import { adjustScheduleForRamadan } from "@/lib/utils";
 import { Clock, MapPin } from "lucide-react";
 
 interface ScheduleTableProps {
@@ -48,9 +49,15 @@ export function ScheduleTable({ compact = false }: ScheduleTableProps) {
     const dayNames = ["Zondag", "Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag"];
     const currentDayName = dayNames[today];
 
+    // Adjust schedule for Ramadan if needed
+    const adjustedSchedule = SCHEDULE.map(day => ({
+        ...day,
+        sessions: adjustScheduleForRamadan(day.sessions)
+    }));
+
     return (
         <div className="space-y-6">
-            {SCHEDULE.map((day, dayIndex) => {
+            {adjustedSchedule.map((day, dayIndex) => {
                 const isToday = day.day === currentDayName;
 
                 // Skip days with no sessions

@@ -6,6 +6,7 @@ import { Container } from "@/components/Shared/Container";
 import { Section } from "@/components/Shared/Section";
 import { Heading } from "@/components/Shared/Heading";
 import { Award, Users, Trophy, Target } from "lucide-react";
+import { getBeltColor } from "@/lib/utils";
 
 export default function CoachesPage() {
     return (
@@ -73,7 +74,7 @@ export default function CoachesPage() {
                                         </div>
 
                                         {/* Belt Badge */}
-                                        <div className="absolute top-6 right-6 bg-black/80 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/10">
+                                        <div className={`absolute top-6 right-6 ${getBeltColor(coach.belt)} backdrop-blur-sm px-6 py-3 rounded-lg border border-white/10`}>
                                             <p className="text-base font-bold text-white">{coach.belt}</p>
                                         </div>
 
@@ -155,7 +156,7 @@ export default function CoachesPage() {
                                     </div>
 
                                     {/* Belt Badge */}
-                                    <div className="absolute top-4 right-4 bg-black/80 backdrop-blur-sm px-4 py-2 rounded-lg border border-white/10">
+                                    <div className={`absolute top-4 right-4 ${getBeltColor(coach.belt)} backdrop-blur-sm px-4 py-2 rounded-lg border border-white/10`}>
                                         <p className="text-sm font-semibold text-white">{coach.belt}</p>
                                     </div>
 
