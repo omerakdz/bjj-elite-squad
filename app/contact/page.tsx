@@ -6,23 +6,53 @@ import { SITE_CONFIG } from "@/lib/constants";
 import { Container } from "@/components/Shared/Container";
 import { Section } from "@/components/Shared/Section";
 import { Heading } from "@/components/Shared/Heading";
-import { MapPin, Phone, Mail, Instagram, Send, Clock } from "lucide-react";
+import { MapPin, Mail, Instagram, Send, Clock } from "lucide-react";
 
 export default function ContactPage() {
     const [selectedLocation, setSelectedLocation] = useState<'lier' | 'hoboken'>('lier');
     const [formData, setFormData] = useState({
         name: "",
         email: "",
-        phone: "",
         message: "",
         interest: "gi"
     });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        // Handle form submission (integrate with your backend/email service)
-        console.log("Form submitted:", formData);
-        alert("Bedankt voor je bericht! We nemen zo snel mogelijk contact op.");
+        setIsSubmitting(true);
+        setSubmitStatus('idle');
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData),
+            });
+
+            if (response.ok) {
+                setSubmitStatus('success');
+                // Reset form
+                setFormData({
+                    name: "",
+                    email: "",
+                    message: "",
+                    interest: "gi"
+                });
+                // Auto-hide success message after 10 seconds
+                setTimeout(() => setSubmitStatus('idle'), 10000);
+            } else {
+                setSubmitStatus('error');
+            }
+        } catch (error) {
+            console.error('Error submitting form:', error);
+            setSubmitStatus('error');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -76,6 +106,66 @@ export default function ContactPage() {
                                     Plan je gratis proefles
                                 </h2>
 
+                                {/* Success Message */}
+                                {submitStatus === 'success' && (
+                                    <motion.div
+                                        initial={{ opacity: 0, y: -10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0, y: -10 }}
+                                        className="mb-6 bg-green-600/10 border border-green-600/30 rounded-lg p-4 flex items-start space-x-3"
+                                    >
+                                        <div className="w-6 h-6 bg-green-600 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                            <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </div>
+                                        <div className="flex-1">
+                                            <h3 className="text-green-400 font-semibold mb-1">Bericht verzonden!</h3>
+                                            <p className="text-green-300/80 text-sm">
+                                                Bedankt voor je bericht! Je ontvangt een bevestigingsmail en we nemen zo snel mogelijk contact op.
+                                            </p>
+                                        </div>
+                                        <button
+                                            onClick={() => setSubmitStatus('idle')}
+                                            className="text-green-400 hover:text-green-300 transition-colors"
+                                        >
+                                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                            </svg>
+                                        </button>
+                                    </motion.div>
+                                )}
+
+                                {/* Error Message */}
+                                {submitStatus === 'error' && (
+                                    <motion.div
+                                        initial={{ opacity: 0, y: -10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0, y: -10 }}
+                                        className="mb-6 bg-red-600/10 border border-red-600/30 rounded-lg p-4 flex items-start space-x-3"
+                                    >
+                                        <div className="w-6 h-6 bg-red-600 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                            <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                            </svg>
+                                        </div>
+                                        <div className="flex-1">
+                                            <h3 className="text-red-400 font-semibold mb-1">Er ging iets mis</h3>
+                                            <p className="text-red-300/80 text-sm">
+                                                Er is een fout opgetreden. Probeer het later opnieuw of neem direct contact met ons op.
+                                            </p>
+                                        </div>
+                                        <button
+                                            onClick={() => setSubmitStatus('idle')}
+                                            className="text-red-400 hover:text-red-300 transition-colors"
+                                        >
+                                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                            </svg>
+                                        </button>
+                                    </motion.div>
+                                )}
+
                                 <form onSubmit={handleSubmit} className="space-y-6">
                                     {/* Name */}
                                     <div>
@@ -108,22 +198,6 @@ export default function ContactPage() {
                                             onChange={handleChange}
                                             className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-transparent transition-all"
                                             placeholder="je@email.com"
-                                        />
-                                    </div>
-
-                                    {/* Phone */}
-                                    <div>
-                                        <label htmlFor="phone" className="block text-sm font-medium text-gray-300 mb-2">
-                                            Telefoon
-                                        </label>
-                                        <input
-                                            type="tel"
-                                            id="phone"
-                                            name="phone"
-                                            value={formData.phone}
-                                            onChange={handleChange}
-                                            className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-transparent transition-all"
-                                            placeholder="+31 6 12345678"
                                         />
                                     </div>
 
@@ -165,10 +239,11 @@ export default function ContactPage() {
                                     {/* Submit Button */}
                                     <button
                                         type="submit"
-                                        className="w-full bg-red-600 hover:bg-red-700 text-white px-6 py-4 rounded-lg font-semibold transition-all duration-200 hover:scale-105 flex items-center justify-center space-x-2 shadow-lg shadow-red-600/30"
+                                        disabled={isSubmitting}
+                                        className="w-full bg-red-600 hover:bg-red-700 text-white px-6 py-4 rounded-lg font-semibold transition-all duration-200 hover:scale-105 flex items-center justify-center space-x-2 shadow-lg shadow-red-600/30 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                                     >
                                         <Send className="h-5 w-5" />
-                                        <span>Verstuur Bericht</span>
+                                        <span>{isSubmitting ? 'Versturen...' : 'Verstuur Bericht'}</span>
                                     </button>
                                 </form>
                             </div>
@@ -203,32 +278,6 @@ export default function ContactPage() {
                                                 </p>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Phone */}
-                            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8">
-                                <div className="flex items-start space-x-4">
-                                    <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center flex-shrink-0">
-                                        <Phone className="h-6 w-6 text-white" />
-                                    </div>
-                                    <div>
-                                        <h3 className="text-white font-semibold mb-2">Telefoon & WhatsApp</h3>
-                                        <a
-                                            href={`tel:${SITE_CONFIG.contact.phone}`}
-                                            className="text-gray-400 hover:text-white transition-colors block mb-2"
-                                        >
-                                            {SITE_CONFIG.contact.phone}
-                                        </a>
-                                        <a
-                                            href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-block mt-1 text-green-500 hover:text-green-400 transition-colors text-sm font-medium"
-                                        >
-                                            Chat via WhatsApp →
-                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -297,8 +346,8 @@ export default function ContactPage() {
                             <button
                                 onClick={() => setSelectedLocation('lier')}
                                 className={`px-8 py-3 rounded-lg font-semibold transition-all ${selectedLocation === 'lier'
-                                        ? 'bg-red-600 text-white shadow-lg shadow-red-600/30'
-                                        : 'bg-zinc-900 text-gray-400 hover:bg-zinc-800 border border-zinc-800'
+                                    ? 'bg-red-600 text-white shadow-lg shadow-red-600/30'
+                                    : 'bg-zinc-900 text-gray-400 hover:bg-zinc-800 border border-zinc-800'
                                     }`}
                             >
                                 📍 Lier
@@ -306,8 +355,8 @@ export default function ContactPage() {
                             <button
                                 onClick={() => setSelectedLocation('hoboken')}
                                 className={`px-8 py-3 rounded-lg font-semibold transition-all ${selectedLocation === 'hoboken'
-                                        ? 'bg-red-600 text-white shadow-lg shadow-red-600/30'
-                                        : 'bg-zinc-900 text-gray-400 hover:bg-zinc-800 border border-zinc-800'
+                                    ? 'bg-red-600 text-white shadow-lg shadow-red-600/30'
+                                    : 'bg-zinc-900 text-gray-400 hover:bg-zinc-800 border border-zinc-800'
                                     }`}
                             >
                                 📍 Hoboken

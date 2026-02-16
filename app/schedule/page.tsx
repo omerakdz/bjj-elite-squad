@@ -5,11 +5,15 @@ import { Container } from "@/components/Shared/Container";
 import { Section } from "@/components/Shared/Section";
 import { Heading } from "@/components/Shared/Heading";
 import { ScheduleTable } from "@/components/ScheduleTable";
+import { RamadanBanner } from "@/components/Shared/RamadanBanner";
 import { Calendar, Clock, Info } from "lucide-react";
 
 export default function SchedulePage() {
     return (
         <div className="pt-20">
+            {/* Ramadan Banner */}
+            <RamadanBanner />
+
             {/* Hero Section */}
             <Section className="bg-gradient-to-br from-black via-zinc-950 to-black">
                 <Container>

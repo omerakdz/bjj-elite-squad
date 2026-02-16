@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Instagram, Mail, Phone, MapPin } from "lucide-react";
+import { Instagram, Mail, MapPin } from "lucide-react";
 import { SITE_CONFIG, NAVIGATION } from "@/lib/constants";
 
 export function Footer() {
@@ -33,13 +33,6 @@ export function Footer() {
                                 aria-label="Email"
                             >
                                 <Mail className="h-5 w-5" />
-                            </a>
-                            <a
-                                href={`tel:${SITE_CONFIG.contact.phone}`}
-                                className="text-gray-400 hover:text-red-500 transition-colors"
-                                aria-label="Telefoon"
-                            >
-                                <Phone className="h-5 w-5" />
                             </a>
                         </div>
                     </div>
@@ -79,12 +72,6 @@ export function Footer() {
                             <li className="flex items-start space-x-2 text-gray-400">
                                 <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0" />
                                 <span>{SITE_CONFIG.contact.address}</span>
-                            </li>
-                            <li className="flex items-center space-x-2 text-gray-400">
-                                <Phone className="h-4 w-4 flex-shrink-0" />
-                                <a href={`tel:${SITE_CONFIG.contact.phone}`} className="hover:text-white transition-colors">
-                                    {SITE_CONFIG.contact.phone}
-                                </a>
                             </li>
                             <li className="flex items-center space-x-2 text-gray-400">
                                 <Mail className="h-4 w-4 flex-shrink-0" />
