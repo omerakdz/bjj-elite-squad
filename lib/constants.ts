@@ -534,7 +534,7 @@ export const ADULT_FIGHTERS = [
     age: 18,
     belt: "Blue Belt",
     weightClass: "61kg",
-    image: "/images/fighters/adults/fighter4.jpeg",
+    image: "/images/fighters/adults/fighter3.jpeg",
     specialty: "Gi",
   },
   {
@@ -543,7 +543,7 @@ export const ADULT_FIGHTERS = [
     age: 18,
     belt: "Blue Belt",
     weightClass: "61kg",
-    image: "/images/fighters/adults/fighter5.jpeg",
+    image: "/images/fighters/adults/fighter4.jpeg",
     specialty: "Gi",
   },
   {
@@ -552,7 +552,7 @@ export const ADULT_FIGHTERS = [
     age: 18,
     belt: "Blue Belt",
     weightClass: "61kg",
-    image: "/images/fighters/adults/fighter6.jpeg",
+    image: "/images/fighters/adults/fighter5.jpeg",
     specialty: "Gi",
   },
   {
@@ -561,7 +561,7 @@ export const ADULT_FIGHTERS = [
     age: 18,
     belt: "Blue Belt",
     weightClass: "61kg",
-    image: "/images/fighters/adults/fighter7.jpeg",
+    image: "/images/fighters/adults/fighter6.jpeg",
     specialty: "Gi",
   },
   {
@@ -570,11 +570,20 @@ export const ADULT_FIGHTERS = [
     age: 18,
     belt: "Blue Belt",
     weightClass: "61kg",
-    image: "/images/fighters/adults/fighter8.jpeg",
+    image: "/images/fighters/adults/fighter7.jpeg",
     specialty: "Gi",
   },
   {
     id: 26,
+    name: "Fighter",
+    age: 18,
+    belt: "Blue Belt",
+    weightClass: "61kg",
+    image: "/images/fighters/adults/fighter8.jpeg",
+    specialty: "Gi",
+  },
+  {
+    id: 27,
     name: "Fighter",
     age: 18,
     belt: "Blue Belt",
