@@ -516,7 +516,7 @@ export const ADULT_FIGHTERS = [
     age: 29,
     belt: "Brown Belt",
     weightClass: "79kg",
-    image: "/images/fighters/adults/Fighter1.jpeg",
+    image: "/images/fighters/adults/fighter1.jpeg",
     specialty: "No-Gi",
   },
   {
