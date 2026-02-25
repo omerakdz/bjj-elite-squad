@@ -12,20 +12,18 @@ export function verifyAdminAuth(request: NextRequest): NextResponse | null {
   const authHeader = request.headers.get("x-admin-auth");
   const adminPin = process.env.ADMIN_PIN;
 
-  // Check if ADMIN_PIN is configured
   if (!adminPin) {
     console.error("ADMIN_PIN not configured in environment variables!");
     return NextResponse.json(
       { error: "Server configuration error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 
-  // Check if auth header is present
   if (!authHeader) {
     return NextResponse.json(
       { error: "Unauthorized - Admin authentication required" },
-      { status: 401 }
+      { status: 401 },
     );
   }
 
@@ -33,7 +31,7 @@ export function verifyAdminAuth(request: NextRequest): NextResponse | null {
   if (authHeader !== adminPin) {
     return NextResponse.json(
       { error: "Unauthorized - Invalid credentials" },
-      { status: 401 }
+      { status: 401 },
     );
   }
 
@@ -56,7 +54,7 @@ export function validateEnvVars() {
 
   if (missing.length > 0) {
     throw new Error(
-      `Missing required environment variables: ${missing.join(", ")}`
+      `Missing required environment variables: ${missing.join(", ")}`,
     );
   }
 }
@@ -76,7 +74,7 @@ const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 export function rateLimit(
   identifier: string,
   maxRequests: number = 10,
-  windowMs: number = 60000
+  windowMs: number = 60000,
 ): boolean {
   const now = Date.now();
   const record = rateLimitMap.get(identifier);
