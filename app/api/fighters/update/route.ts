@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
-import { verifyAdminAuth } from "@/lib/auth";
+// import { verifyAdminAuth } from "@/lib/auth"; // TIJDELIJK UITGESCHAKELD - Iedereen kan nu editen
 
 export async function POST(request: NextRequest) {
-  // Verify admin authentication
-  const authError = await verifyAdminAuth(request);
-  if (authError) return authError;
+  // TIJDELIJK UITGESCHAKELD - Verwijder commentaar om admin auth weer in te schakelen
+  // const authError = await verifyAdminAuth(request);
+  // if (authError) return authError;
 
   try {
     const body = await request.json();
