@@ -75,7 +75,7 @@ export function CallToAction() {
 
                         {/* Trust Badge */}
                         <p className="mt-8 text-white/70 text-sm">
-                            ✓ Meer dan 200 tevreden members • ✓ 15+ jaar ervaring • ✓ Professionele coaches
+                            ✓ Meer dan 40 tevreden members • ✓ 15+ jaar ervaring • ✓ Professionele coaches
                         </p>
                     </div>
 

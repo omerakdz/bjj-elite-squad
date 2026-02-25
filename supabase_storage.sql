@@ -1,0 +1,54 @@
+-- Supabase Storage Setup for BJJ Elite Squad
+-- ⚠️ BELANGRIJKE INFO: Storage buckets KUNNEN NIET via SQL worden aangemaakt
+-- Je moet deze via de Supabase Dashboard UI aanmaken!
+
+-- ========================================
+-- STAP 1: Maak Buckets aan via Dashboard
+-- ========================================
+-- 1. Ga naar https://app.supabase.com/project/ewgcvuvlpujixdeeyjpy/storage/buckets
+-- 2. Klik op "New bucket"
+-- 3. Maak 2 buckets aan:
+--    
+--    Bucket 1:
+--    - Name: fighters
+--    - Public bucket: ✓ AAN (toggle enabled)
+--    - Allowed MIME types: image/* (of laat leeg voor alles)
+--    - Klik "Create bucket"
+--    
+--    Bucket 2:
+--    - Name: gallery
+--    - Public bucket: ✓ AAN (toggle enabled)
+--    - Allowed MIME types: image/* (of laat leeg voor alles)
+--    - Klik "Create bucket"
+
+-- ========================================
+-- STAP 2: Policies (optioneel, alleen als je custom policies wilt)
+-- ========================================
+-- Als je de buckets als "Public" hebt aangemaakt, zijn de policies automatisch goed ingesteld.
+-- Alle files zijn publiek leesbaar, en je API routes kunnen uploaden/verwijderen.
+-- 
+-- Als je toch custom policies wilt, ga dan naar:
+-- Storage > [bucket naam] > Policies > New Policy
+
+-- ========================================
+-- VERIFICATIE: Test of het werkt
+-- ========================================
+-- 1. Ga naar Storage > fighters
+-- 2. Upload een test image via de UI
+-- 3. Klik op de image en kopieer de Public URL
+-- 4. Plak de URL in je browser - als je de image ziet, werkt het! ✅
+
+-- ========================================  
+-- TROUBLESHOOTING
+-- ========================================
+-- ❌ "403 Forbidden" bij uploaden?
+--    → Check of bucket "Public" is (edit bucket settings)
+--    → Check of je de juiste SUPABASE_ANON_KEY gebruikt in .env.local
+--
+-- ❌ "404 Not Found" bij ophalen image?
+--    → Check of de image_url correct is opgeslagen in database
+--    → Verify bucket naam klopt (fighters/gallery)
+--
+-- ❌ Policy errors?
+--    → Voor "Public" buckets zijn automatische policies genoeg
+--    → Verwijder custom policies als er conflicten zijn

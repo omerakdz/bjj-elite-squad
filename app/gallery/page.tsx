@@ -1,19 +1,91 @@
 "use client";
 
 import { motion } from "motion/react";
-import { GALLERY_IMAGES } from "@/lib/constants";
 import { Container } from "@/components/Shared/Container";
 import { Section } from "@/components/Shared/Section";
-import { Heading } from "@/components/Shared/Heading";
-import { Camera, Trophy, Users } from "lucide-react";
-import { useState } from "react";
+import { Camera, Plus, Trash2 } from "lucide-react";
+import { useState, useEffect } from "react";
+import { useAdmin } from "@/contexts/AdminContext";
+import { Slideshow } from "@/components/Slideshow";
+import { AddGallerySectionModal } from "@/components/AddGallerySectionModal";
+import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
+
+interface GalleryImage {
+    id: number;
+    image_url: string;
+    caption: string | null;
+    order_index: number;
+}
+
+interface GallerySection {
+    id: number;
+    title: string;
+    description: string | null;
+    order_index: number;
+    images: GalleryImage[];
+}
 
 export default function GalleryPage() {
-    const [filter, setFilter] = useState<"all" | "competition" | "training">("all");
+    const { isAdminMode, getAuthHeaders } = useAdmin();
+    const [sections, setSections] = useState<GallerySection[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [showAddModal, setShowAddModal] = useState(false);
+    const [sectionToDelete, setSectionToDelete] = useState<{ id: number; title: string } | null>(null);
 
-    const filteredImages = filter === "all"
-        ? GALLERY_IMAGES
-        : GALLERY_IMAGES.filter(img => img.category === filter);
+    const fetchSections = async () => {
+        try {
+            const response = await fetch("/api/gallery");
+            if (response.ok) {
+                const result = await response.json();
+                setSections(result.data || []);
+            }
+        } catch (error) {
+            console.error("Error fetching gallery sections:", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchSections();
+    }, []);
+
+    const handleDeleteSection = (sectionId: number, sectionTitle: string) => {
+        setSectionToDelete({ id: sectionId, title: sectionTitle });
+    };
+
+    const confirmDeleteSection = async () => {
+        if (!sectionToDelete) return;
+
+        try {
+            const response = await fetch("/api/gallery", {
+                method: "DELETE",
+                headers: { 
+                    "Content-Type": "application/json",
+                    ...getAuthHeaders()
+                },
+                body: JSON.stringify({ sectionId: sectionToDelete.id }),
+            });
+
+            if (response.ok) {
+                fetchSections();
+            } else {
+                const errorData = await response.json();
+                console.error("Delete error:", errorData);
+                alert(`Fout bij verwijderen sectie: ${errorData.error || "Onbekende fout"}`);
+            }
+        } catch (error) {
+            console.error("Error deleting section:", error);
+            alert("Fout bij verwijderen sectie. Check de console voor details.");
+        } finally {
+            setSectionToDelete(null);
+        }
+    };
+
+    const handleAddSuccess = () => {
+        setShowAddModal(false);
+        fetchSections();
+    };
 
     return (
         <div className="pt-20">
@@ -40,93 +112,83 @@ export default function GalleryPage() {
                             Bekijk foto's van onze trainingen, competities en team events.
                             Dit is BJJ Elite Squad in actie.
                         </p>
+
+                        {/* Admin Add Button */}
+                        {isAdminMode && (
+                            <motion.button
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                onClick={() => setShowAddModal(true)}
+                                className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 hover:scale-105"
+                            >
+                                <Plus className="h-5 w-5" />
+                                Nieuwe Sectie Toevoegen
+                            </motion.button>
+                        )}
                     </motion.div>
                 </Container>
             </Section>
 
-            {/* Filter Buttons */}
-            <Section className="bg-zinc-950 pb-0">
-                <Container>
-                    <div className="flex justify-center gap-4 mb-8">
-                        <button
-                            onClick={() => setFilter("all")}
-                            className={`px-6 py-3 rounded-lg font-semibold transition-all duration-200 ${filter === "all"
-                                ? "bg-red-600 text-white"
-                                : "bg-zinc-900 text-gray-400 hover:bg-zinc-800"
-                                }`}
-                        >
-                            Alles
-                        </button>
-                        <button
-                            onClick={() => setFilter("competition")}
-                            className={`px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center gap-2 ${filter === "competition"
-                                ? "bg-red-600 text-white"
-                                : "bg-zinc-900 text-gray-400 hover:bg-zinc-800"
-                                }`}
-                        >
-                            <Trophy className="h-4 w-4" />
-                            Competities
-                        </button>
-                        <button
-                            onClick={() => setFilter("training")}
-                            className={`px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center gap-2 ${filter === "training"
-                                ? "bg-red-600 text-white"
-                                : "bg-zinc-900 text-gray-400 hover:bg-zinc-800"
-                                }`}
-                        >
-                            <Users className="h-4 w-4" />
-                            Trainingen
-                        </button>
-                    </div>
-                </Container>
-            </Section>
-
-            {/* Gallery Grid */}
+            {/* Gallery Sections */}
             <Section className="bg-zinc-950">
                 <Container>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {filteredImages.map((image, index) => (
-                            <motion.div
-                                key={image.id}
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                transition={{ delay: index * 0.1, duration: 0.5 }}
-                                viewport={{ once: true }}
-                                className="group relative bg-zinc-900 rounded-xl overflow-hidden border border-zinc-800 hover:border-red-600/50 transition-all duration-300"
-                            >
-                                {/* Image Placeholder */}
-                                <div className="relative h-80 bg-gradient-to-br from-zinc-800 to-zinc-900 overflow-hidden">
-                                    {/* Actual Image */}
-                                    <img
-                                        src={image.image}
-                                        alt={image.title}
-                                        className="absolute inset-0 w-full h-full object-cover"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-
-                                    {/* Category Badge */}
-                                    <div className="absolute top-4 right-4">
-                                        <div className={`px-3 py-1 rounded-full text-xs font-semibold ${image.category === "competition"
-                                            ? "bg-yellow-600 text-white"
-                                            : "bg-red-600 text-white"
-                                            }`}>
-                                            {image.category === "competition" ? "Competitie" : "Training"}
+                    {loading ? (
+                        <div className="text-center text-gray-400 py-12">
+                            Loading...
+                        </div>
+                    ) : sections.length === 0 ? (
+                        <div className="text-center text-gray-400 py-12">
+                            <Camera className="h-16 w-16 mx-auto mb-4 opacity-50" />
+                            <p className="text-xl">Nog geen galerij secties</p>
+                            {isAdminMode && (
+                                <p className="text-sm mt-2">
+                                    Klik op "Nieuwe Sectie Toevoegen" om te beginnen
+                                </p>
+                            )}
+                        </div>
+                    ) : (
+                        <div className="space-y-16">
+                            {sections.map((section, index) => (
+                                <motion.div
+                                    key={section.id}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: index * 0.1, duration: 0.5 }}
+                                    viewport={{ once: true }}
+                                    className="relative"
+                                >
+                                    {/* Admin Delete Button (Top Right) */}
+                                    {isAdminMode && (
+                                        <div className="flex justify-end mb-4">
+                                            <button
+                                                onClick={() => handleDeleteSection(section.id, section.title)}
+                                                className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
+                                            >
+                                                <Trash2 className="h-4 w-4" />
+                                                Verwijder
+                                            </button>
                                         </div>
-                                    </div>
+                                    )}
 
-                                    {/* Content Overlay */}
-                                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                                        <h3 className="text-xl font-bold text-white mb-2">
-                                            {image.title}
-                                        </h3>
-                                        <p className="text-gray-300 text-sm">
-                                            {image.description}
-                                        </p>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
+                                    {/* Slideshow with Title/Description Overlay */}
+                                    {section.images.length > 0 ? (
+                                        <Slideshow
+                                            images={section.images.map(img => img.image_url)}
+                                            title={section.title}
+                                            description={section.description || undefined}
+                                            interval={5000}
+                                        />
+                                    ) : (
+                                        <div className="bg-zinc-900 rounded-xl border border-zinc-800 p-12 text-center text-gray-500">
+                                            <p className="text-xl font-semibold mb-2">{section.title}</p>
+                                            {section.description && <p className="text-sm">{section.description}</p>}
+                                            <p className="mt-4">Geen foto's in deze sectie</p>
+                                        </div>
+                                    )}
+                                </motion.div>
+                            ))}
+                        </div>
+                    )}
                 </Container>
             </Section>
 
@@ -156,6 +218,24 @@ export default function GalleryPage() {
                     </motion.div>
                 </Container>
             </Section>
+
+            {/* Add Section Modal */}
+            {showAddModal && (
+                <AddGallerySectionModal
+                    onClose={() => setShowAddModal(false)}
+                    onSuccess={handleAddSuccess}
+                />
+            )}
+
+            {/* Confirm Delete Modal */}
+            {sectionToDelete && (
+                <ConfirmDeleteModal
+                    title="Verwijder Galerij Sectie"
+                    message={`Ben je zeker dat je "${sectionToDelete.title}" wilt verwijderen? Alle foto's in deze sectie worden ook verwijderd. Deze actie kan niet ongedaan worden gemaakt.`}
+                    onConfirm={confirmDeleteSection}
+                    onCancel={() => setSectionToDelete(null)}
+                />
+            )}
         </div>
     );
 }
