@@ -90,7 +90,8 @@ export default function FightersPage() {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    ...getAuthHeaders()
+                    // TIJDELIJK UITGESCHAKELD - Uncomment volgende regel om admin auth weer in te schakelen:
+                    // ...getAuthHeaders()
                 },
                 body: JSON.stringify({
                     fighterId,
@@ -112,11 +113,16 @@ export default function FightersPage() {
                     );
                     setAdultsFighters(updated);
                 }
+                // Show success message
+                alert("Je gegevens zijn succesvol bijgewerkt! 🥋");
             } else {
-                console.error("Failed to save fighter data");
+                const errorData = await response.json();
+                console.error("Failed to save fighter data:", errorData);
+                alert("Er ging iets mis bij het opslaan. Probeer het nog eens.");
             }
         } catch (error) {
             console.error("Error saving fighter data:", error);
+            alert("Er ging iets mis bij het opslaan. Probeer het nog eens.");
         }
     };
 
