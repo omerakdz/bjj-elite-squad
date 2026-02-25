@@ -61,10 +61,10 @@ export default function CoachesPage() {
                             >
                                 <div className="lg:flex">
                                     {/* Image Placeholder */}
-                                    <div className="relative lg:w-1/2 h-96 bg-gradient-to-br from-zinc-800 to-zinc-900 overflow-hidden">
+                                    <div className="relative lg:w-1/2 h-96 lg:h-[28rem] bg-gradient-to-br from-zinc-800 to-zinc-900 overflow-hidden">
                                         <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent" />
-                                        <div className="absolute inset-0 flex items-center justify-center pt-12">
-                                            <div className="w-64 h-64 rounded-full overflow-hidden border-4 border-red-600 shadow-2xl shadow-red-600/50">
+                                        <div className="absolute inset-0 flex items-center justify-center pt-14 lg:pt-24 bjj">
+                                            <div className="w-80 h-80 rounded-full overflow-hidden border-4 border-red-600 shadow-2xl shadow-red-600/50">
                                                 <img
                                                     src={coach.image}
                                                     alt={coach.name}
@@ -150,7 +150,7 @@ export default function CoachesPage() {
                                             <img
                                                 src={coach.image}
                                                 alt={coach.name}
-                                                className="w-full h-full object-cover"
+                                                className="w-full h-full object-cover object-top"
                                             />
                                         </div>
                                     </div>

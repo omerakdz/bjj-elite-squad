@@ -8,8 +8,17 @@ export function cn(...inputs: ClassValue[]) {
 export function getBeltColor(belt: string): string {
   const beltLower = belt.toLowerCase();
 
+  // Kids belts & Adult belts
   if (beltLower.includes("white")) {
-    return "bg-white/90";
+    return "bg-white/90 [&_p]:text-black [&_p]:font-bold";
+  } else if (beltLower.includes("grey")) {
+    return "bg-gray-400/90";
+  } else if (beltLower.includes("yellow")) {
+    return "bg-yellow-500/90";
+  } else if (beltLower.includes("orange")) {
+    return "bg-orange-500/90";
+  } else if (beltLower.includes("green")) {
+    return "bg-green-600/90";
   } else if (beltLower.includes("blue")) {
     return "bg-blue-600/90";
   } else if (beltLower.includes("purple")) {

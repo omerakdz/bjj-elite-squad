@@ -3,7 +3,9 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { CookieBanner } from "@/components/CookieBanner";
 import { SITE_CONFIG } from "@/lib/constants";
+import { AdminProvider } from "@/contexts/AdminContext";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,11 +25,14 @@ export default function RootLayout({
   return (
     <html lang="nl" className="dark">
       <body className={`${inter.variable} antialiased bg-black text-white`}>
-        <Navbar />
-        <main className="min-h-screen">
-          {children}
-        </main>
-        <Footer />
+        <AdminProvider>
+          <Navbar />
+          <main className="min-h-screen">
+            {children}
+          </main>
+          <Footer />
+          <CookieBanner />
+        </AdminProvider>
       </body>
     </html>
   );
