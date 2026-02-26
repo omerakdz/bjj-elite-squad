@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate data fields
-    const { name, age, belt, weightClass, specialty } = data;
+    const { name, age, belt, weightClass, specialty, image } = data;
 
     if (!name || !age || !belt || !weightClass || !specialty) {
       return NextResponse.json(
@@ -53,6 +53,7 @@ export async function POST(request: NextRequest) {
           belt,
           weight_class: weightClass,
           specialty,
+          image: image || existingFighter.image,
           updated_at: new Date().toISOString(),
         })
         .eq("fighter_id", fighterId)
@@ -70,6 +71,7 @@ export async function POST(request: NextRequest) {
           belt,
           weight_class: weightClass,
           specialty,
+          image: image || null,
         })
         .select();
     }

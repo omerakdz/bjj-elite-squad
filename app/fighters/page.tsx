@@ -84,14 +84,17 @@ export default function FightersPage() {
 
     // Save fighter updates to Supabase
     const handleSaveFighter = async (fighterId: number, updatedData: Partial<Fighter>) => {
+        if (!isAdminMode) {
+            alert("Alleen de trainer kan vechters aanpassen.");
+            return;
+        }
         try {
             // Save to Supabase via API
             const response = await fetch("/api/fighters/update", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    // TIJDELIJK UITGESCHAKELD - Uncomment volgende regel om admin auth weer in te schakelen:
-                    // ...getAuthHeaders()
+                    ...getAuthHeaders()
                 },
                 body: JSON.stringify({
                     fighterId,
@@ -126,8 +129,9 @@ export default function FightersPage() {
         }
     };
 
-    // Handle fighter card click
+    // Handle fighter card click (only for trainer)
     const handleFighterClick = (fighter: Fighter) => {
+        if (!isAdminMode) return;
         setSelectedFighter(fighter);
         setIsModalOpen(true);
     };
@@ -247,6 +251,9 @@ export default function FightersPage() {
                 />
             )}
 
+
+
+
             {/* Hero Section */}
             <Section className="bg-linear-to-br from-black via-zinc-950 to-black">
                 <Container>
@@ -274,71 +281,32 @@ export default function FightersPage() {
                 </Container>
             </Section>
 
-            {/* Stats Section */}
-            <Section className="bg-zinc-950">
-                <Container>
-                    {/* Info Banner */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        viewport={{ once: true }}
-                        className="mb-8 p-4 md:p-6 bg-linear-to-r from-red-600/10 to-red-700/10 border border-red-600/20 rounded-xl"
-                    >
-                        <div className="flex items-start gap-3">
-                            <Edit className="h-5 w-5 md:h-6 md:w-6 text-red-500 shrink-0 mt-0.5" />
-                            <div>
-                                <h3 className="text-white font-semibold text-base md:text-lg mb-2">
-                                    Ben jij een van onze vechters?
-                                </h3>
-                                <p className="text-gray-400 text-sm md:text-base">
-                                    Klik op je kaart om je profiel direct bij te werken! Voeg je naam, leeftijd, gewicht en andere info toe.
-                                </p>
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-16 max-w-4xl mx-auto">
+            {/* Info Banner (alleen zichtbaar voor trainer) */}
+            {isAdminMode && (
+                <Section className="bg-zinc-950">
+                    <Container>
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5 }}
                             viewport={{ once: true }}
-                            className="text-center p-6 bg-zinc-900 border border-zinc-800 rounded-xl"
+                            className="mb-8 p-4 md:p-6 bg-linear-to-r from-red-600/10 to-red-700/10 border border-red-600/20 rounded-xl"
                         >
-                            <Trophy className="h-8 w-8 text-yellow-500 mx-auto mb-3" />
-                            <div className="text-3xl font-bold text-white mb-1">30+</div>
-                            <div className="text-sm text-gray-400">Actieve Vechters</div>
+                            <div className="flex items-start gap-3">
+                                <Edit className="h-5 w-5 md:h-6 md:w-6 text-red-500 shrink-0 mt-0.5" />
+                                <div>
+                                    <h3 className="text-white font-semibold text-base md:text-lg mb-2">
+                                        Trainer modus actief
+                                    </h3>
+                                    <p className="text-gray-400 text-sm md:text-base">
+                                        Je kunt nu vechtersprofielen aanpassen.
+                                    </p>
+                                </div>
+                            </div>
                         </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1, duration: 0.5 }}
-                            viewport={{ once: true }}
-                            className="text-center p-6 bg-zinc-900 border border-zinc-800 rounded-xl"
-                        >
-                            <Award className="h-8 w-8 text-red-500 mx-auto mb-3" />
-                            <div className="text-3xl font-bold text-white mb-1">70+</div>
-                            <div className="text-sm text-gray-400">Medailles</div>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.2, duration: 0.5 }}
-                            viewport={{ once: true }}
-                            className="text-center p-6 bg-zinc-900 border border-zinc-800 rounded-xl"
-                        >
-                            <Target className="h-8 w-8 text-blue-500 mx-auto mb-3" />
-                            <div className="text-3xl font-bold text-white mb-1">20+</div>
-                            <div className="text-sm text-gray-400">Toernooien</div>
-                        </motion.div>
-
-
-                    </div>
-                </Container>
-            </Section>
+                    </Container>
+                </Section>
+            )}
 
             {/* Fighters Grid */}
             <Section className="bg-black">
@@ -438,6 +406,46 @@ export default function FightersPage() {
                 </Container>
             </Section>
 
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-16 max-w-4xl mx-auto">
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    viewport={{ once: true }}
+                    className="text-center p-6 bg-zinc-900 border border-zinc-800 rounded-xl"
+                >
+                    <Trophy className="h-8 w-8 text-yellow-500 mx-auto mb-3" />
+                    <div className="text-3xl font-bold text-white mb-1">30+</div>
+                    <div className="text-sm text-gray-400">Actieve Vechters</div>
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1, duration: 0.5 }}
+                    viewport={{ once: true }}
+                    className="text-center p-6 bg-zinc-900 border border-zinc-800 rounded-xl"
+                >
+                    <Award className="h-8 w-8 text-red-500 mx-auto mb-3" />
+                    <div className="text-3xl font-bold text-white mb-1">70+</div>
+                    <div className="text-sm text-gray-400">Medailles</div>
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2, duration: 0.5 }}
+                    viewport={{ once: true }}
+                    className="text-center p-6 bg-zinc-900 border border-zinc-800 rounded-xl"
+                >
+                    <Target className="h-8 w-8 text-blue-500 mx-auto mb-3" />
+                    <div className="text-3xl font-bold text-white mb-1">20+</div>
+                    <div className="text-sm text-gray-400">Toernooien</div>
+                </motion.div>
+
+
+            </div>
+
             {/* CTA Section */}
             <Section className="bg-zinc-950">
                 <Container>
@@ -496,12 +504,14 @@ function FighterCard({ fighter, index, onClick, isAdminMode, onDelete }: Fighter
             onClick={onClick}
             className="group bg-zinc-900 border border-zinc-800 rounded-xl md:rounded-2xl overflow-hidden hover:border-red-600/50 transition-all duration-300 hover:shadow-xl hover:shadow-red-600/10 cursor-pointer relative"
         >
-            {/* Edit Button Overlay */}
-            <div className="absolute top-2 left-2 md:top-4 md:left-4 z-10 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-                <div className="bg-red-600 hover:bg-red-700 p-2 md:p-2.5 rounded-full shadow-lg">
-                    <Edit className="h-3 w-3 md:h-4 md:w-4 text-white" />
+            {/* Edit Button Overlay (alleen trainer) */}
+            {isAdminMode && (
+                <div className="absolute top-2 left-2 md:top-4 md:left-4 z-10 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                    <div className="bg-red-600 hover:bg-red-700 p-2 md:p-2.5 rounded-full shadow-lg">
+                        <Edit className="h-3 w-3 md:h-4 md:w-4 text-white" />
+                    </div>
                 </div>
-            </div>
+            )}
 
             {/* Delete Button (Admin Only) */}
             {isAdminMode && onDelete && (
