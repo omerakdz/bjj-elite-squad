@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Upload, Loader2 } from "lucide-react";
+import { useAdmin } from "@/contexts/AdminContext";
 import { X, Save, AlertCircle } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -31,6 +33,10 @@ export function EditFighterModal({
 }: EditFighterModalProps) {
     const [error, setError] = useState("");
     const [formData, setFormData] = useState<Partial<Fighter>>({});
+    const [imageFile, setImageFile] = useState<File | null>(null);
+    const [imagePreview, setImagePreview] = useState<string>("");
+    const [isUploading, setIsUploading] = useState(false);
+    const { getAuthHeaders } = useAdmin();
 
     // Reset form when fighter changes or modal opens
     useEffect(() => {
@@ -41,23 +47,60 @@ export function EditFighterModal({
                 belt: fighter.belt,
                 weightClass: fighter.weightClass,
                 specialty: fighter.specialty,
+                image: fighter.image,
             });
+            setImagePreview(fighter.image || "");
+            setImageFile(null);
             setError("");
         }
     }, [fighter, isOpen]);
+
+    // Handle image file change
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            setImageFile(file);
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setImagePreview(reader.result as string);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
 
     // Handle form submission
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
         if (!fighter) return;
-
+        setIsUploading(true);
         try {
+            let imageUrl = formData.image || "";
+            // Upload image if changed
+            if (imageFile) {
+                const uploadFormData = new FormData();
+                uploadFormData.append("file", imageFile);
+                uploadFormData.append("bucket", "fighters");
+                uploadFormData.append("path", `${category}/${Date.now()}_${imageFile.name}`);
+
+                const uploadResponse = await fetch("/api/upload", {
+                    method: "POST",
+                    headers: getAuthHeaders(),
+                    body: uploadFormData,
+                });
+                if (!uploadResponse.ok) {
+                    throw new Error("Failed to upload image");
+                }
+                const uploadData = await uploadResponse.json();
+                imageUrl = uploadData.url;
+            }
             // Call the parent's onSave callback which handles Supabase
-            onSave(fighter.id, formData);
+            onSave(fighter.id, { ...formData, image: imageUrl });
             onClose();
         } catch (err) {
             setError("Er ging iets mis bij het opslaan");
+        } finally {
+            setIsUploading(false);
         }
     };
 
@@ -107,6 +150,36 @@ export function EditFighterModal({
                             {/* Content */}
                             <div className="p-6">
                                 <form onSubmit={handleSubmit} className="space-y-4">
+                                    {/* Image Upload */}
+                                    <div>
+                                        <label className="block text-sm font-medium text-gray-400 mb-2">
+                                            Foto
+                                        </label>
+                                        <div className="flex items-center gap-4">
+                                            {imagePreview && (
+                                                <div className="w-24 h-24 rounded-lg overflow-hidden border-2 border-zinc-700">
+                                                    <img
+                                                        src={imagePreview}
+                                                        alt="Preview"
+                                                        className="w-full h-full object-cover"
+                                                    />
+                                                </div>
+                                            )}
+                                            <label className="flex-1 flex flex-col items-center justify-center px-4 py-6 bg-zinc-800 border-2 border-dashed border-zinc-700 rounded-lg cursor-pointer hover:border-red-600/50 transition-colors">
+                                                <Upload className="h-8 w-8 text-gray-400 mb-2" />
+                                                <span className="text-sm text-gray-400">
+                                                    Klik om foto te uploaden
+                                                </span>
+                                                <input
+                                                    type="file"
+                                                    accept="image/*"
+                                                    onChange={handleImageChange}
+                                                    className="hidden"
+                                                />
+                                            </label>
+                                        </div>
+                                    </div>
+
                                     {/* Name */}
                                     <div>
                                         <label className="block text-sm font-medium text-gray-400 mb-2">
@@ -201,15 +274,26 @@ export function EditFighterModal({
                                             type="button"
                                             onClick={onClose}
                                             className="flex-1 bg-zinc-800 hover:bg-zinc-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
+                                            disabled={isUploading}
                                         >
                                             Annuleer
                                         </button>
                                         <button
                                             type="submit"
                                             className="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors flex items-center justify-center gap-2"
+                                            disabled={isUploading}
                                         >
-                                            <Save className="h-5 w-5" />
-                                            Opslaan
+                                            {isUploading ? (
+                                                <>
+                                                    <Loader2 className="h-5 w-5 animate-spin" />
+                                                    Bezig...
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Save className="h-5 w-5" />
+                                                    Opslaan
+                                                </>
+                                            )}
                                         </button>
                                     </div>
                                 </form>
