@@ -63,7 +63,7 @@ export default function CoachesPage() {
                                     {/* Image Placeholder */}
                                     <div className="relative lg:w-1/2 h-96 lg:h-[28rem] bg-gradient-to-br from-zinc-800 to-zinc-900 overflow-hidden">
                                         <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent" />
-                                        <div className="absolute inset-0 flex items-center justify-center pt-14 lg:pt-24 bjj">
+                                        <div className="absolute inset-0 flex items-center justify-center pt-20 lg:pt-32 pb-8 lg:pb-12 bjj">
                                             <div className="w-80 h-80 rounded-full overflow-hidden border-4 border-red-600 shadow-2xl shadow-red-600/50">
                                                 <img
                                                     src={coach.image}
@@ -132,7 +132,7 @@ export default function CoachesPage() {
                         centered
                         className="mb-12"
                     />
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
                         {COACHES.slice(1).map((coach, index) => (
                             <motion.div
                                 key={coach.id}
