@@ -57,7 +57,7 @@ export default function ProgramsPage() {
             {/* Programs Grid */}
             <Section className="bg-zinc-950">
                 <Container>
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
                         {DISCIPLINES.map((discipline, index) => (
                             <motion.div
                                 key={discipline.id}
