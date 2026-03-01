@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { supabaseAdmin } from "@/lib/supabase";
+import { verifyAdminAuth } from "@/lib/auth";
 
 // POST add image to section
 export async function POST(request: NextRequest) {
+  // Verify admin authentication
+  const authError = await verifyAdminAuth(request);
+  if (authError) return authError;
+
   try {
     const body = await request.json();
     const { sectionId, imageUrl, caption } = body;
@@ -15,7 +20,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Get the highest order_index for this section
-    const { data: maxOrder } = await supabase
+    const { data: maxOrder } = await supabaseAdmin
       .from("gallery_images")
       .select("order_index")
       .eq("section_id", sectionId)
@@ -25,7 +30,7 @@ export async function POST(request: NextRequest) {
 
     const newOrderIndex = (maxOrder?.order_index || 0) + 1;
 
-    const { data, error } = await supabase
+    const { data, error } = await supabaseAdmin
       .from("gallery_images")
       .insert({
         section_id: sectionId,
@@ -59,6 +64,10 @@ export async function POST(request: NextRequest) {
 
 // DELETE image
 export async function DELETE(request: NextRequest) {
+  // Verify admin authentication
+  const authError = await verifyAdminAuth(request);
+  if (authError) return authError;
+
   try {
     const { searchParams } = new URL(request.url);
     const imageId = searchParams.get("id");
@@ -70,7 +79,7 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    const { error } = await supabase
+    const { error } = await supabaseAdmin
       .from("gallery_images")
       .delete()
       .eq("id", imageId);

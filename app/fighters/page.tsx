@@ -43,37 +43,31 @@ export default function FightersPage() {
                 const adultsResponse = await fetch("/api/fighters?category=adults");
                 const adultsData = await adultsResponse.json();
 
-                // If data exists in Supabase, merge with constants for fallback
-                if (kidsData.success && kidsData.data.length > 0) {
-                    // Create a map of updates from Supabase
-                    const kidsUpdates = kidsData.data.reduce((acc: any, fighter: Fighter) => {
-                        acc[fighter.id] = fighter;
-                        return acc;
-                    }, {});
-
-                    // Merge with constants (Supabase data takes priority)
-                    const mergedKids = KIDS_FIGHTERS.map((fighter) => ({
-                        ...fighter,
-                        ...(kidsUpdates[fighter.id] || {}),
-                    }));
-                    setKidsFighters(mergedKids);
+                // Use Supabase data if available, otherwise fallback to constants
+                if (kidsData.success) {
+                    // Sort by ID to maintain consistent order
+                    const sortedKids = kidsData.data.length > 0
+                        ? [...kidsData.data].sort((a: Fighter, b: Fighter) => a.id - b.id)
+                        : KIDS_FIGHTERS;
+                    setKidsFighters(sortedKids);
+                } else {
+                    setKidsFighters(KIDS_FIGHTERS);
                 }
 
-                if (adultsData.success && adultsData.data.length > 0) {
-                    const adultsUpdates = adultsData.data.reduce((acc: any, fighter: Fighter) => {
-                        acc[fighter.id] = fighter;
-                        return acc;
-                    }, {});
-
-                    const mergedAdults = ADULT_FIGHTERS.map((fighter) => ({
-                        ...fighter,
-                        ...(adultsUpdates[fighter.id] || {}),
-                    }));
-                    setAdultsFighters(mergedAdults);
+                if (adultsData.success) {
+                    // Sort by ID to maintain consistent order
+                    const sortedAdults = adultsData.data.length > 0
+                        ? [...adultsData.data].sort((a: Fighter, b: Fighter) => a.id - b.id)
+                        : ADULT_FIGHTERS;
+                    setAdultsFighters(sortedAdults);
+                } else {
+                    setAdultsFighters(ADULT_FIGHTERS);
                 }
             } catch (error) {
                 console.error("Error loading fighter data:", error);
                 // Fallback to constants if API fails
+                setKidsFighters(KIDS_FIGHTERS);
+                setAdultsFighters(ADULT_FIGHTERS);
             } finally {
                 setIsLoading(false);
             }
@@ -81,6 +75,40 @@ export default function FightersPage() {
 
         loadFighterData();
     }, []);
+
+    // Reload data when admin mode changes (when trainer logs out)
+    useEffect(() => {
+        const reloadData = async () => {
+            try {
+                // Fetch kids fighters
+                const kidsResponse = await fetch("/api/fighters?category=kids");
+                const kidsData = await kidsResponse.json();
+
+                // Fetch adults fighters
+                const adultsResponse = await fetch("/api/fighters?category=adults");
+                const adultsData = await adultsResponse.json();
+
+                // Use Supabase data if available, otherwise fallback to constants
+                if (kidsData.success) {
+                    const sortedKids = kidsData.data.length > 0
+                        ? [...kidsData.data].sort((a: Fighter, b: Fighter) => a.id - b.id)
+                        : KIDS_FIGHTERS;
+                    setKidsFighters(sortedKids);
+                }
+
+                if (adultsData.success) {
+                    const sortedAdults = adultsData.data.length > 0
+                        ? [...adultsData.data].sort((a: Fighter, b: Fighter) => a.id - b.id)
+                        : ADULT_FIGHTERS;
+                    setAdultsFighters(sortedAdults);
+                }
+            } catch (error) {
+                console.error("Error reloading fighter data:", error);
+            }
+        };
+
+        reloadData();
+    }, [isAdminMode]);
 
     // Save fighter updates to Supabase
     const handleSaveFighter = async (fighterId: number, updatedData: Partial<Fighter>) => {
@@ -160,18 +188,12 @@ export default function FightersPage() {
                 const reloadData = await reloadResponse.json();
 
                 if (reloadData.success) {
+                    // Sort by ID to maintain consistent order
+                    const sortedData = [...reloadData.data].sort((a: Fighter, b: Fighter) => a.id - b.id);
                     if (category === "kids") {
-                        const merged = KIDS_FIGHTERS.map((f) => {
-                            const updated = reloadData.data.find((u: Fighter) => u.id === f.id);
-                            return updated || f;
-                        }).filter((f) => reloadData.data.find((u: Fighter) => u.id === f.id));
-                        setKidsFighters(merged);
+                        setKidsFighters(sortedData);
                     } else {
-                        const merged = ADULT_FIGHTERS.map((f) => {
-                            const updated = reloadData.data.find((u: Fighter) => u.id === f.id);
-                            return updated || f;
-                        }).filter((f) => reloadData.data.find((u: Fighter) => u.id === f.id));
-                        setAdultsFighters(merged);
+                        setAdultsFighters(sortedData);
                     }
                 }
             }
@@ -191,10 +213,12 @@ export default function FightersPage() {
             const data = await response.json();
 
             if (data.success) {
+                // Sort by ID to maintain consistent order
+                const sortedData = [...data.data].sort((a: Fighter, b: Fighter) => a.id - b.id);
                 if (category === "kids") {
-                    setKidsFighters(data.data);
+                    setKidsFighters(sortedData);
                 } else {
-                    setAdultsFighters(data.data);
+                    setAdultsFighters(sortedData);
                 }
             }
         } catch (error) {
