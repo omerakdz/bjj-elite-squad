@@ -39,9 +39,19 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   };
 
   const getAuthHeaders = (): Record<string, string> => {
+    // Always check sessionStorage first for the most up-to-date pin
+    if (typeof window !== "undefined") {
+      const storedPin = sessionStorage.getItem("adminPin");
+      if (storedPin) {
+        return { "x-admin-auth": storedPin };
+      }
+    }
+
+    // Fallback to state
     if (adminPin) {
       return { "x-admin-auth": adminPin };
     }
+
     return {};
   };
 
@@ -56,6 +66,15 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       }
     }
   }, []);
+
+  // Clear sessionStorage when admin mode is turned off
+  useEffect(() => {
+    if (typeof window !== "undefined" && !isAdminMode) {
+      sessionStorage.removeItem("adminMode");
+      sessionStorage.removeItem("adminPin");
+      setAdminPin(null);
+    }
+  }, [isAdminMode]);
 
   return (
     <AdminContext.Provider value={{ isAdminMode, setIsAdminMode, verifyPin, getAuthHeaders }}>

@@ -6,8 +6,11 @@ export async function GET(request: NextRequest) {
     const searchParams = request.nextUrl.searchParams;
     const category = searchParams.get("category");
 
-    // Build query
-    let query = supabase.from("fighters").select("*");
+    // Build query with sorting by fighter_id
+    let query = supabase
+      .from("fighters")
+      .select("*")
+      .order("fighter_id", { ascending: true });
 
     if (category) {
       if (category !== "kids" && category !== "adults") {
