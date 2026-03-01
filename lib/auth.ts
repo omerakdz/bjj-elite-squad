@@ -12,6 +12,14 @@ export function verifyAdminAuth(request: NextRequest): NextResponse | null {
   const authHeader = request.headers.get("x-admin-auth");
   const adminPin = process.env.ADMIN_PIN;
 
+  console.log("Auth verification:", {
+    hasAuthHeader: !!authHeader,
+    authHeaderLength: authHeader?.length,
+    hasAdminPin: !!adminPin,
+    adminPinLength: adminPin?.length,
+    url: request.url,
+  });
+
   if (!adminPin) {
     console.error("ADMIN_PIN not configured in environment variables!");
     return NextResponse.json(
@@ -21,6 +29,7 @@ export function verifyAdminAuth(request: NextRequest): NextResponse | null {
   }
 
   if (!authHeader) {
+    console.error("No auth header provided");
     return NextResponse.json(
       { error: "Unauthorized - Admin authentication required" },
       { status: 401 },
@@ -29,12 +38,17 @@ export function verifyAdminAuth(request: NextRequest): NextResponse | null {
 
   // Verify PIN
   if (authHeader !== adminPin) {
+    console.error("PIN mismatch:", {
+      provided: authHeader?.slice(0, 2) + "***",
+      expected: adminPin?.slice(0, 2) + "***",
+    });
     return NextResponse.json(
       { error: "Unauthorized - Invalid credentials" },
       { status: 401 },
     );
   }
 
+  console.log("Auth successful");
   // Authentication successful
   return null;
 }
