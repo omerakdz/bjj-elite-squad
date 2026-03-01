@@ -3,15 +3,25 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { verifyAdminAuth } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
+  console.log("Upload API called");
+  console.log("Headers:", Object.fromEntries(request.headers.entries()));
+
   // Verify admin authentication
   const authError = await verifyAdminAuth(request);
-  if (authError) return authError;
+  if (authError) {
+    console.error("Upload auth failed");
+    return authError;
+  }
+
+  console.log("Upload auth successful");
 
   try {
     const formData = await request.formData();
     const file = formData.get("file") as File;
     const bucket = formData.get("bucket") as string;
     const path = formData.get("path") as string;
+
+    console.log("Upload params:", { fileName: file?.name, bucket, path });
 
     if (!file) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
@@ -27,6 +37,8 @@ export async function POST(request: NextRequest) {
     // Convert file to ArrayBuffer
     const arrayBuffer = await file.arrayBuffer();
     const buffer = new Uint8Array(arrayBuffer);
+
+    console.log("Uploading to Supabase storage...");
 
     // Upload to Supabase Storage
     const { data, error } = await supabaseAdmin.storage
@@ -48,6 +60,8 @@ export async function POST(request: NextRequest) {
     const {
       data: { publicUrl },
     } = supabaseAdmin.storage.from(bucket).getPublicUrl(path);
+
+    console.log("Upload successful:", publicUrl);
 
     return NextResponse.json({
       success: true,

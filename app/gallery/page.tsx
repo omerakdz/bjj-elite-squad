@@ -9,6 +9,7 @@ import { useAdmin } from "@/contexts/AdminContext";
 import { Slideshow } from "@/components/Slideshow";
 import { AddGallerySectionModal } from "@/components/AddGallerySectionModal";
 import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
+import { DebugLogger } from "@/components/DebugLogger";
 
 interface GalleryImage {
     id: number;
@@ -31,6 +32,7 @@ export default function GalleryPage() {
     const [loading, setLoading] = useState(true);
     const [showAddModal, setShowAddModal] = useState(false);
     const [sectionToDelete, setSectionToDelete] = useState<{ id: number; title: string } | null>(null);
+    const [showDebug, setShowDebug] = useState(false);
 
     const fetchSections = async () => {
         try {
@@ -60,7 +62,7 @@ export default function GalleryPage() {
         try {
             const response = await fetch("/api/gallery", {
                 method: "DELETE",
-                headers: { 
+                headers: {
                     "Content-Type": "application/json",
                     ...getAuthHeaders()
                 },
@@ -85,6 +87,35 @@ export default function GalleryPage() {
     const handleAddSuccess = () => {
         setShowAddModal(false);
         fetchSections();
+    };
+
+    const testAuth = async () => {
+        console.log("Testing auth...");
+        const headers = getAuthHeaders();
+        console.log("Auth headers:", headers);
+
+        try {
+            const response = await fetch("/api/admin/verify", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    ...headers
+                },
+                body: JSON.stringify({ pin: sessionStorage.getItem("adminPin") })
+            });
+
+            const result = await response.json();
+            console.log("Auth test result:", response.status, result);
+
+            if (response.ok) {
+                alert("✓ Authenticatie werkt! PIN is correct.");
+            } else {
+                alert("✗ Authenticatie mislukt: " + (result.error || "Onbekende fout"));
+            }
+        } catch (error) {
+            console.error("Auth test error:", error);
+            alert("✗ Fout bij testen: " + error);
+        }
     };
 
     return (
@@ -115,15 +146,51 @@ export default function GalleryPage() {
 
                         {/* Admin Add Button */}
                         {isAdminMode && (
-                            <motion.button
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                onClick={() => setShowAddModal(true)}
-                                className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 hover:scale-105"
-                            >
-                                <Plus className="h-5 w-5" />
-                                Nieuwe Sectie Toevoegen
-                            </motion.button>
+                            <div className="flex flex-col items-center gap-4">
+                                <motion.button
+                                    initial={{ opacity: 0, scale: 0.9 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    onClick={() => setShowAddModal(true)}
+                                    className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 hover:scale-105"
+                                >
+                                    <Plus className="h-5 w-5" />
+                                    Nieuwe Sectie Toevoegen
+                                </motion.button>
+
+                                {/* Debug Toggle */}
+                                <button
+                                    onClick={() => setShowDebug(!showDebug)}
+                                    className="text-xs text-gray-500 hover:text-gray-400"
+                                >
+                                    {showDebug ? "Verberg" : "Toon"} Debug Info
+                                </button>
+
+                                {/* Debug Panel */}
+                                {showDebug && (
+                                    <div className="mt-4 p-4 bg-zinc-900 border border-zinc-800 rounded-lg text-left text-xs font-mono w-full max-w-2xl">
+                                        <p className="text-green-400 mb-2">✓ Admin Mode: Active</p>
+
+                                        <button
+                                            onClick={testAuth}
+                                            className="mb-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded text-sm font-sans"
+                                        >
+                                            Test Authenticatie
+                                        </button>
+
+                                        <p className="text-gray-400 mb-1">Auth Headers:</p>
+                                        <pre className="text-gray-500 bg-black p-2 rounded overflow-x-auto">
+                                            {JSON.stringify(getAuthHeaders(), null, 2)}
+                                        </pre>
+                                        <p className="text-gray-400 mt-2 mb-1">SessionStorage:</p>
+                                        <pre className="text-gray-500 bg-black p-2 rounded overflow-x-auto">
+                                            {JSON.stringify({
+                                                adminMode: typeof window !== 'undefined' ? sessionStorage.getItem('adminMode') : null,
+                                                adminPin: typeof window !== 'undefined' ? sessionStorage.getItem('adminPin') ? '***' + sessionStorage.getItem('adminPin')?.slice(-4) : null : null
+                                            }, null, 2)}
+                                        </pre>
+                                    </div>
+                                )}
+                            </div>
                         )}
                     </motion.div>
                 </Container>
@@ -236,6 +303,9 @@ export default function GalleryPage() {
                     onCancel={() => setSectionToDelete(null)}
                 />
             )}
+
+            {/* Mobile-Friendly Debug Logger */}
+            <DebugLogger isAdminMode={isAdminMode} />
         </div>
     );
 }
