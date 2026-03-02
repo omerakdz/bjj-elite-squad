@@ -62,16 +62,38 @@ export function AddGallerySectionModal({
           uploadFormData.append("bucket", "gallery");
           uploadFormData.append("path", `${Date.now()}_${file.name}`);
 
+          const authHeaders = getAuthHeaders();
+          debugLog.info("Auth headers voor upload:", authHeaders);
+
           const uploadResponse = await fetch("/api/upload", {
             method: "POST",
-            headers: getAuthHeaders(),
+            headers: authHeaders,
             body: uploadFormData,
           });
 
+          debugLog.info(`Response status: ${uploadResponse.status} ${uploadResponse.statusText}`);
+
           if (!uploadResponse.ok) {
-            const errorData = await uploadResponse.json().catch(() => ({}));
-            debugLog.error(`❌ Upload mislukt voor ${file.name}`, errorData);
-            throw new Error(errorData.error || `Upload mislukt voor ${file.name}`);
+            // Try to get error as JSON first
+            let errorData;
+            let errorText;
+            try {
+              const clonedResponse = uploadResponse.clone();
+              errorText = await clonedResponse.text();
+              debugLog.info("Raw response:", errorText);
+              errorData = JSON.parse(errorText);
+            } catch {
+              errorData = { error: errorText || "Onbekende fout" };
+            }
+
+            const errorMessage = `Status ${uploadResponse.status}: ${errorData.error || errorText || uploadResponse.statusText}`;
+            debugLog.error(`❌ Upload mislukt voor ${file.name}`, {
+              status: uploadResponse.status,
+              statusText: uploadResponse.statusText,
+              error: errorData,
+              headers: Object.fromEntries(uploadResponse.headers.entries())
+            });
+            throw new Error(errorMessage);
           }
 
           const uploadData = await uploadResponse.json();
