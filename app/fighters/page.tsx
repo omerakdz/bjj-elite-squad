@@ -345,7 +345,7 @@ export default function FightersPage() {
                                     : "text-gray-400 hover:text-white"
                                     }`}
                             >
-                                Volwassenen (13+)
+                                Volwassenen (16+)
                             </button>
                             <button
                                 onClick={() => setCategory("kids")}
@@ -354,7 +354,7 @@ export default function FightersPage() {
                                     : "text-gray-400 hover:text-white"
                                     }`}
                             >
-                                Kids (13-)
+                                Kids (16-)
                             </button>
                         </div>
                     </div>
@@ -374,7 +374,7 @@ export default function FightersPage() {
 
                     {/* Section Title */}
                     <Heading
-                        title={category === "kids" ? "Jonge Kampioenen (13-)" : "Elite Vechters (13+)"}
+                        title={category === "kids" ? "Jonge Kampioenen (16-)" : "Elite Vechters (16+)"}
                         subtitle={category === "kids" ? "Onze toekomstige sterren" : "Onze competitie warriors"}
                         centered
                         className="mb-8 md:mb-12"
@@ -430,7 +430,7 @@ export default function FightersPage() {
                 </Container>
             </Section>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-16 max-w-4xl mx-auto">
+            <div className="grid grid-cols-3 gap-6 mb-16 max-w-4xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
