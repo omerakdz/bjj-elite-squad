@@ -22,20 +22,133 @@ export function AddGallerySectionModal({
   const [imagePreviews, setImagePreviews] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState("");
+  const [isCompressing, setIsCompressing] = useState(false);
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Compress image to reduce file size
+  const compressImage = async (file: File, maxSizeMB = 3): Promise<File> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = (event) => {
+        const img = new Image();
+        img.src = event.target?.result as string;
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+
+          // Resize if too large (max 2000px on longest side)
+          const maxDimension = 2000;
+          if (width > maxDimension || height > maxDimension) {
+            if (width > height) {
+              height = (height / width) * maxDimension;
+              width = maxDimension;
+            } else {
+              width = (width / height) * maxDimension;
+              height = maxDimension;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+
+          const ctx = canvas.getContext('2d');
+          ctx?.drawImage(img, 0, 0, width, height);
+
+          // Try different quality levels to stay under size limit
+          const tryCompress = (quality: number) => {
+            canvas.toBlob(
+              (blob) => {
+                if (!blob) {
+                  reject(new Error('Compression failed'));
+                  return;
+                }
+
+                const sizeMB = blob.size / 1024 / 1024;
+                debugLog.info(`Gecomprimeerd naar ${sizeMB.toFixed(2)}MB (quality: ${quality})`);
+
+                // If still too large and quality can be reduced, try again
+                if (sizeMB > maxSizeMB && quality > 0.5) {
+                  tryCompress(quality - 0.1);
+                } else {
+                  const compressedFile = new File([blob], file.name, {
+                    type: 'image/jpeg',
+                    lastModified: Date.now(),
+                  });
+                  resolve(compressedFile);
+                }
+              },
+              'image/jpeg',
+              quality
+            );
+          };
+
+          tryCompress(0.85); // Start with 85% quality
+        };
+        img.onerror = () => reject(new Error('Failed to load image'));
+      };
+      reader.onerror = () => reject(new Error('Failed to read file'));
+    });
+  };
+
+  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
 
-    setImageFiles((prev) => [...prev, ...files]);
+    setIsCompressing(true);
+    setError("");
+    debugLog.info(`📸 ${files.length} foto's geselecteerd, comprimeren...`);
 
-    files.forEach((file) => {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreviews((prev) => [...prev, reader.result as string]);
-      };
-      reader.readAsDataURL(file);
-    });
+    try {
+      const compressedFiles: File[] = [];
+      const previews: string[] = [];
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const originalSizeMB = file.size / 1024 / 1024;
+
+        debugLog.info(`Comprimeer ${file.name} (${originalSizeMB.toFixed(2)}MB)`);
+
+        // Compress the image
+        const compressed = await compressImage(file);
+        const compressedSizeMB = compressed.size / 1024 / 1024;
+
+        if (compressedSizeMB > 4) {
+          debugLog.warning(`⚠️ ${file.name} blijft te groot (${compressedSizeMB.toFixed(2)}MB), probeer een kleinere foto`);
+          setError(`${file.name} is te groot (${compressedSizeMB.toFixed(2)}MB zelfs na compressie). Kies een andere foto.`);
+          continue; // Skip this file
+        }
+
+        debugLog.success(`✅ ${file.name}: ${originalSizeMB.toFixed(2)}MB → ${compressedSizeMB.toFixed(2)}MB`);
+
+        compressedFiles.push(compressed);
+
+        // Generate preview
+        const reader = new FileReader();
+        const preview = await new Promise<string>((resolve) => {
+          reader.onloadend = () => resolve(reader.result as string);
+          reader.readAsDataURL(compressed);
+        });
+        previews.push(preview);
+      }
+
+      setImageFiles((prev) => [...prev, ...compressedFiles]);
+      setImagePreviews((prev) => [...prev, ...previews]);
+
+      if (compressedFiles.length > 0) {
+        debugLog.success(`🎉 ${compressedFiles.length} foto${compressedFiles.length > 1 ? "'s" : ""} gecomprimeerd en klaar voor upload`);
+      }
+
+      if (compressedFiles.length < files.length) {
+        const skipped = files.length - compressedFiles.length;
+        setError(`${skipped} foto${skipped > 1 ? "'s" : ""} ${skipped > 1 ? "waren" : "was"} te groot en kon niet worden gecomprimeerd. Kies kleinere foto's.`);
+      }
+    } catch (err) {
+      debugLog.error("❌ Fout bij comprimeren", err);
+      setError("Fout bij het comprimeren van foto's");
+    } finally {
+      setIsCompressing(false);
+    }
   };
 
   const removeImage = (index: number) => {
@@ -55,7 +168,15 @@ export function AddGallerySectionModal({
       // Upload all images
       const imageUrls = await Promise.all(
         imageFiles.map(async (file, index) => {
-          debugLog.info(`📤 Upload foto ${index + 1}/${imageFiles.length}: ${file.name}`);
+          const fileSizeMB = file.size / 1024 / 1024;
+
+          // Final safety check - if still too large after compression, skip
+          if (fileSizeMB > 4) {
+            debugLog.error(`⚠️ Foto ${file.name} is nog steeds te groot (${fileSizeMB.toFixed(2)}MB), wordt overgeslagen`);
+            throw new Error(`${file.name} is te groot (${fileSizeMB.toFixed(2)}MB). Max 4MB.`);
+          }
+
+          debugLog.info(`📤 Upload foto ${index + 1}/${imageFiles.length}: ${file.name} (${fileSizeMB.toFixed(2)}MB)`);
 
           const uploadFormData = new FormData();
           uploadFormData.append("file", file);
@@ -208,20 +329,37 @@ export function AddGallerySectionModal({
                 <label className="block text-sm font-medium text-gray-400 mb-2">
                   Foto's * (meerdere selecteren mogelijk)
                 </label>
-                <label className="flex flex-col items-center justify-center px-4 py-8 bg-zinc-800 border-2 border-dashed border-zinc-700 rounded-lg cursor-pointer hover:border-red-600/50 transition-colors">
-                  <Upload className="h-12 w-12 text-gray-400 mb-3" />
-                  <span className="text-sm text-gray-400 text-center">
-                    Klik om foto's te uploaden
-                    <br />
-                    <span className="text-xs text-gray-500">
-                      Je kan meerdere foto's tegelijk selecteren
-                    </span>
-                  </span>
+                <label className={`flex flex-col items-center justify-center px-4 py-8 bg-zinc-800 border-2 border-dashed border-zinc-700 rounded-lg transition-colors ${isCompressing ? 'cursor-wait opacity-50' : 'cursor-pointer hover:border-red-600/50'
+                  }`}>
+                  {isCompressing ? (
+                    <>
+                      <Loader2 className="h-12 w-12 text-red-500 mb-3 animate-spin" />
+                      <span className="text-sm text-gray-400 text-center">
+                        Foto's comprimeren...
+                        <br />
+                        <span className="text-xs text-gray-500">
+                          Dit kan even duren voor grote foto's
+                        </span>
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Upload className="h-12 w-12 text-gray-400 mb-3" />
+                      <span className="text-sm text-gray-400 text-center">
+                        Klik om foto's te uploaden
+                        <br />
+                        <span className="text-xs text-gray-500">
+                          Foto's worden automatisch geoptimaliseerd
+                        </span>
+                      </span>
+                    </>
+                  )}
                   <input
                     type="file"
                     accept="image/*"
                     multiple
                     onChange={handleImageChange}
+                    disabled={isCompressing || isUploading}
                     className="hidden"
                   />
                 </label>
@@ -259,17 +397,22 @@ export function AddGallerySectionModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  disabled={isUploading}
+                  disabled={isUploading || isCompressing}
                   className="flex-1 bg-zinc-800 hover:bg-zinc-700 disabled:opacity-50 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
                 >
                   Annuleer
                 </button>
                 <button
                   type="submit"
-                  disabled={isUploading || imageFiles.length === 0}
+                  disabled={isUploading || isCompressing || imageFiles.length === 0}
                   className="flex-1 bg-red-600 hover:bg-red-700 disabled:bg-zinc-700 disabled:cursor-not-allowed text-white font-semibold px-6 py-3 rounded-lg transition-colors flex items-center justify-center gap-2"
                 >
-                  {isUploading ? (
+                  {isCompressing ? (
+                    <>
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                      Comprimeren...
+                    </>
+                  ) : isUploading ? (
                     <>
                       <Loader2 className="h-5 w-5 animate-spin" />
                       Uploaden...
