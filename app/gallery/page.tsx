@@ -118,6 +118,47 @@ export default function GalleryPage() {
         }
     };
 
+    const testUploadAccess = async () => {
+        console.log("Testing upload API access...");
+        const headers = getAuthHeaders();
+        console.log("Using headers:", headers);
+
+        // Create a simple test file (1x1 pixel transparent PNG)
+        const testBlob = new Blob([new Uint8Array([
+            0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D,
+            0x49, 0x48, 0x44, 0x52, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
+            0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4, 0x89, 0x00, 0x00, 0x00,
+            0x0A, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0x00, 0x01, 0x00, 0x00,
+            0x05, 0x00, 0x01, 0x0D, 0x0A, 0x2D, 0xB4, 0x00, 0x00, 0x00, 0x00, 0x49,
+            0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82
+        ])], { type: 'image/png' });
+
+        const formData = new FormData();
+        formData.append("file", testBlob, "test.png");
+        formData.append("bucket", "gallery");
+        formData.append("path", `test_${Date.now()}.png`);
+
+        try {
+            const response = await fetch("/api/upload", {
+                method: "POST",
+                headers: headers,
+                body: formData,
+            });
+
+            const text = await response.text();
+            console.log("Upload test response:", response.status, text);
+
+            if (response.ok) {
+                alert("✓ Upload API werkt! Auth is OK.");
+            } else {
+                alert(`✗ Upload API mislukt (${response.status}): ${text}`);
+            }
+        } catch (error) {
+            console.error("Upload test error:", error);
+            alert("✗ Fout bij upload test: " + error);
+        }
+    };
+
     return (
         <div className="pt-20">
             {/* Hero Section */}
@@ -170,12 +211,20 @@ export default function GalleryPage() {
                                     <div className="mt-4 p-4 bg-zinc-900 border border-zinc-800 rounded-lg text-left text-xs font-mono w-full max-w-2xl">
                                         <p className="text-green-400 mb-2">✓ Admin Mode: Active</p>
 
-                                        <button
-                                            onClick={testAuth}
-                                            className="mb-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded text-sm font-sans"
-                                        >
-                                            Test Authenticatie
-                                        </button>
+                                        <div className="flex gap-2 mb-4">
+                                            <button
+                                                onClick={testAuth}
+                                                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded text-sm font-sans"
+                                            >
+                                                Test Authenticatie
+                                            </button>
+                                            <button
+                                                onClick={testUploadAccess}
+                                                className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded text-sm font-sans"
+                                            >
+                                                Test Upload API
+                                            </button>
+                                        </div>
 
                                         <p className="text-gray-400 mb-1">Auth Headers:</p>
                                         <pre className="text-gray-500 bg-black p-2 rounded overflow-x-auto">
