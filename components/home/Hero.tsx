@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
 import { ArrowRight, Play } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const HERO_IMAGES = [
     "/images/group-photos/group1.jpeg",
@@ -14,6 +14,13 @@ const HERO_IMAGES = [
 
 export function Hero() {
     const [currentSlide, setCurrentSlide] = useState(0);
+    const containerRef = useRef<HTMLDivElement>(null);
+    
+    // Parallax scroll effect - the image moves slower than the scroll
+    const { scrollY } = useScroll();
+    const y = useTransform(scrollY, [0, 1000], [0, 400]);
+    const scale = useTransform(scrollY, [0, 1000], [1, 1.2]);
+    const opacity = useTransform(scrollY, [0, 600], [1, 0]);
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -24,27 +31,35 @@ export function Hero() {
     }, []);
 
     return (
-        <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
-            {/* Background Image Slider with Overlay */}
-            <div className="absolute inset-0 z-0">
+        <div ref={containerRef} className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
+            {/* Background Image with Parallax Effect */}
+            <motion.div 
+                className="absolute inset-0 z-0"
+                style={{ y, scale }}
+            >
                 <AnimatePresence mode="wait">
                     <motion.img
                         key={currentSlide}
                         src={HERO_IMAGES[currentSlide]}
                         alt="BJJ Elite Squad"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
+                        initial={{ opacity: 0, scale: 1.1 }}
+                        animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0 }}
-                        transition={{ duration: 1 }}
-                        className="absolute inset-0 w-full h-full object-cover object-center blur-[2px]"
+                        transition={{ duration: 1.5 }}
+                        className="absolute inset-0 w-full h-full object-cover object-center"
                         style={{ objectFit: 'cover', objectPosition: 'center' }}
                     />
                 </AnimatePresence>
-                <div className="absolute inset-0 bg-gradient-to-br from-black/85 via-black/80 to-red-950/60 z-10" />
-            </div>
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black z-10" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/60 z-10" />
+            </motion.div>
 
-            {/* Content */}
-            <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
+            {/* Content with fade on scroll */}
+            <motion.div 
+                className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center"
+                style={{ opacity }}
+            >
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -139,22 +154,23 @@ export function Hero() {
                         </div>
                     </motion.div>
                 </motion.div>
-            </div>
+            </motion.div>
 
-            {/* Scroll Indicator */}
+            {/* Scroll Indicator - also fades on scroll */}
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.2, duration: 0.8 }}
                 className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
+                style={{ opacity }}
             >
-                <div className="flex flex-col items-center space-y-2">
-                    <span className="text-gray-500 text-sm">Scroll voor meer</span>
-                    <div className="w-6 h-10 border-2 border-gray-600 rounded-full flex items-start justify-center p-2">
+                <div className="flex flex-col items-center gap-2">
+                    <span className="text-gray-400 text-sm font-medium">Scroll voor meer</span>
+                    <div className="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
                         <motion.div
                             animate={{ y: [0, 12, 0] }}
                             transition={{ duration: 1.5, repeat: Infinity }}
-                            className="w-1 h-2 bg-red-600 rounded-full"
+                            className="w-1.5 h-2.5 bg-red-500 rounded-full"
                         />
                     </div>
                 </div>
