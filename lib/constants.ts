@@ -148,7 +148,7 @@ export const SCHEDULE = [
         address: "Hertoglei 1, 2660 Antwerpen",
       },
       {
-        time: "14:00 - 15:15",
+        time: "15:00 - 16:00",
         type: "Gi",
         level: "Kids",
         coach: "Coach",
@@ -156,7 +156,7 @@ export const SCHEDULE = [
         address: "Kesselsesteenweg 87, 2500 Lier",
       },
       {
-        time: "15:30 - 17:00",
+        time: "16:00 - 17:30",
         type: "Gi",
         level: "All Levels",
         coach: "Coach",
@@ -169,7 +169,7 @@ export const SCHEDULE = [
     day: "Zondag",
     sessions: [
       {
-        time: "14:00 - 15:15",
+        time: "15:00 - 16:00",
         type: "No-Gi",
         level: "Kids",
         coach: "Coach",
@@ -177,7 +177,7 @@ export const SCHEDULE = [
         address: "Kesselsesteenweg 87, 2500 Lier",
       },
       {
-        time: "15:30 - 17:00",
+        time: "16:00 - 17:30",
         type: "No-Gi",
         level: "All Levels",
         coach: "Coach",
