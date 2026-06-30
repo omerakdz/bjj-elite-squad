@@ -41,7 +41,7 @@ export function AboutPreview() {
             <Container>
                 <div ref={containerRef} className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
                     {/* Image Side with Parallax */}
-                    <motion.div 
+                    <motion.div
                         className="relative h-[500px] lg:h-[600px] rounded-2xl overflow-hidden order-2 lg:order-1"
                         initial={{ opacity: 0, x: -50 }}
                         whileInView={{ opacity: 1, x: 0 }}
@@ -49,7 +49,7 @@ export function AboutPreview() {
                         viewport={{ once: true }}
                     >
                         {/* Image Container with Parallax */}
-                        <motion.div 
+                        <motion.div
                             className="absolute inset-0"
                             style={{ y: imageY, scale: imageScale }}
                         >
@@ -59,13 +59,13 @@ export function AboutPreview() {
                                 className="w-full h-[120%] object-cover"
                             />
                         </motion.div>
-                        
+
                         {/* Gradient Overlay */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
                         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent" />
-                        
+
                         {/* Floating Badge */}
-                        <motion.div 
+                        <motion.div
                             className="absolute bottom-6 left-6 right-6 bg-black/80 backdrop-blur-xl border border-white/10 rounded-xl p-4"
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -99,14 +99,14 @@ export function AboutPreview() {
                             </div>
 
                             <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
-                                Meer dan alleen een 
+                                Meer dan alleen een
                                 <span className="text-red-500"> vechtsportschool</span>
                             </h2>
 
                             <p className="text-lg text-gray-400 mb-8 leading-relaxed">
-                                BJJ Elite Squad is opgericht met een duidelijke missie: hoogwaardige 
-                                Brazilian Jiu-Jitsu training toegankelijk maken voor iedereen in Lier 
-                                en omgeving. Of je nu wilt leren zelfverdedigen, competitief wilt worden, 
+                                BJJ Elite Squad is opgericht met een duidelijke missie: hoogwaardige
+                                Brazilian Jiu-Jitsu training toegankelijk maken voor iedereen in Lier
+                                en omgeving. Of je nu wilt leren zelfverdedigen, competitief wilt worden,
                                 of simpelweg fit wilt blijven - wij begeleiden je bij elke stap.
                             </p>
                         </motion.div>
@@ -144,7 +144,7 @@ export function AboutPreview() {
                             viewport={{ once: true }}
                         >
                             <Link
-                                href="/about"
+                                href="/coaches"
                                 className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-200 group"
                             >
                                 <span>Leer ons kennen</span>

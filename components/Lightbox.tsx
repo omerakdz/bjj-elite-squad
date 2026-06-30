@@ -6,13 +6,13 @@ import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "lucide-react";
 
 interface LightboxProps {
     images: string[];
-    initialIndex: number;
+    currentIndex: number;
     onClose: () => void;
+    onNavigate: (index: number) => void;
     captions?: (string | null)[];
 }
 
-export function Lightbox({ images, initialIndex, onClose, captions }: LightboxProps) {
-    const [currentIndex, setCurrentIndex] = useState(initialIndex);
+export function Lightbox({ images, currentIndex, onClose, onNavigate, captions }: LightboxProps) {
     const [isZoomed, setIsZoomed] = useState(false);
 
     // Keyboard navigation
@@ -36,12 +36,12 @@ export function Lightbox({ images, initialIndex, onClose, captions }: LightboxPr
     }, []);
 
     const goToPrevious = () => {
-        setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+        onNavigate((currentIndex - 1 + images.length) % images.length);
         setIsZoomed(false);
     };
 
     const goToNext = () => {
-        setCurrentIndex((prev) => (prev + 1) % images.length);
+        onNavigate((currentIndex + 1) % images.length);
         setIsZoomed(false);
     };
 
@@ -181,12 +181,12 @@ export function Lightbox({ images, initialIndex, onClose, captions }: LightboxPr
                                         key={actualIndex}
                                         onClick={(e) => {
                                             e.stopPropagation();
-                                            setCurrentIndex(actualIndex);
+                                            onNavigate(actualIndex);
                                             setIsZoomed(false);
                                         }}
                                         className={`flex-shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden border-2 transition-all duration-200 ${actualIndex === currentIndex
-                                                ? "border-red-500 scale-110 shadow-lg shadow-red-500/50"
-                                                : "border-white/20 hover:border-white/40 opacity-60 hover:opacity-100"
+                                            ? "border-red-500 scale-110 shadow-lg shadow-red-500/50"
+                                            : "border-white/20 hover:border-white/40 opacity-60 hover:opacity-100"
                                             }`}
                                     >
                                         <img

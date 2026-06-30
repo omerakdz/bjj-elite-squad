@@ -3,6 +3,9 @@
 import { Container } from "@/components/Shared/Container";
 import { Section } from "@/components/Shared/Section";
 import { Shield, Cookie, Database, Lock, Mail } from "lucide-react";
+import { PRIVACY_POLICY_LAST_UPDATED, SITE_CONFIG } from "@/lib/constants";
+
+const email = SITE_CONFIG.contact.email;
 
 export default function PrivacyPage() {
   return (
@@ -19,7 +22,7 @@ export default function PrivacyPage() {
                 Privacybeleid
               </h1>
               <p className="text-gray-400 text-lg">
-                Laatst bijgewerkt: {new Date().toLocaleDateString("nl-NL")}
+                Laatst bijgewerkt: {PRIVACY_POLICY_LAST_UPDATED}
               </p>
             </div>
 
@@ -113,7 +116,7 @@ export default function PrivacyPage() {
                   </ul>
                   <p className="leading-relaxed">
                     <strong className="text-white">We verkopen, verhuren of delen uw gegevens
-                    nooit met derden.</strong>
+                      nooit met derden.</strong>
                   </p>
                 </div>
               </div>
@@ -196,7 +199,7 @@ export default function PrivacyPage() {
                 </p>
                 <div className="bg-zinc-800/50 border border-zinc-700 rounded-lg p-4">
                   <p className="text-white font-semibold mb-2">BJJ Elite Squad</p>
-                  <p className="text-gray-400">Email: info@bjjelitesquad.nl</p>
+                  <p className="text-gray-400">Email: {email}</p>
                 </div>
               </div>
 

@@ -23,6 +23,8 @@ export const SITE_CONFIG = {
   ],
 };
 
+export const PRIVACY_POLICY_LAST_UPDATED = "30 juni 2026";
+
 export const NAVIGATION = [
   { name: "Home", href: "/" },
   { name: "Disciplines", href: "/programs" },
