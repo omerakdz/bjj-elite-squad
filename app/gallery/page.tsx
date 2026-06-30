@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "motion/react";
+import Link from "next/link";
 import { Container } from "@/components/Shared/Container";
 import { Section } from "@/components/Shared/Section";
-import { Camera, Plus, Trash2 } from "lucide-react";
+import { Camera, Plus, Trash2, Images, ArrowRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useAdmin } from "@/contexts/AdminContext";
-import { Slideshow } from "@/components/Slideshow";
 import { AddGallerySectionModal } from "@/components/AddGallerySectionModal";
 import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
 import { DebugLogger } from "@/components/DebugLogger";
@@ -263,44 +263,70 @@ export default function GalleryPage() {
                             )}
                         </div>
                     ) : (
-                        <div className="space-y-16">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                             {sections.map((section, index) => (
                                 <motion.div
                                     key={section.id}
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={{ opacity: 0, y: 30 }}
                                     whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: index * 0.1, duration: 0.5 }}
+                                    transition={{ delay: (index % 6) * 0.08, duration: 0.5 }}
                                     viewport={{ once: true }}
-                                    className="relative"
+                                    className="relative group"
                                 >
-                                    {/* Admin Delete Button (Top Right) */}
+                                    {/* Admin Delete Button */}
                                     {isAdminMode && (
-                                        <div className="flex justify-end mb-4">
-                                            <button
-                                                onClick={() => handleDeleteSection(section.id, section.title)}
-                                                className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
-                                            >
-                                                <Trash2 className="h-4 w-4" />
-                                                Verwijder
-                                            </button>
-                                        </div>
+                                        <button
+                                            onClick={() => handleDeleteSection(section.id, section.title)}
+                                            className="absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors shadow-lg"
+                                        >
+                                            <Trash2 className="h-4 w-4" />
+                                            Verwijder
+                                        </button>
                                     )}
 
-                                    {/* Slideshow with Title/Description Overlay */}
-                                    {section.images.length > 0 ? (
-                                        <Slideshow
-                                            images={section.images.map(img => img.image_url)}
-                                            title={section.title}
-                                            description={section.description || undefined}
-                                            interval={5000}
-                                        />
-                                    ) : (
-                                        <div className="bg-zinc-900 rounded-xl border border-zinc-800 p-12 text-center text-gray-500">
-                                            <p className="text-xl font-semibold mb-2">{section.title}</p>
-                                            {section.description && <p className="text-sm">{section.description}</p>}
-                                            <p className="mt-4">Geen foto's in deze sectie</p>
+                                    <Link href={`/gallery/${section.id}`} className="block">
+                                        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 border border-zinc-800 group-hover:border-zinc-600 transition-all duration-300">
+                                            {section.images.length > 0 ? (
+                                                <img
+                                                    src={section.images[0].image_url}
+                                                    alt={section.title}
+                                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                                    loading="lazy"
+                                                />
+                                            ) : (
+                                                <div className="w-full h-full flex items-center justify-center">
+                                                    <Camera className="h-16 w-16 text-zinc-700" />
+                                                </div>
+                                            )}
+
+                                            {/* Gradient overlay */}
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+
+                                            {/* Photo count badge */}
+                                            <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/60 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                                                <Images className="h-3.5 w-3.5 text-white" />
+                                                <span className="text-white text-xs font-medium">
+                                                    {section.images.length}
+                                                </span>
+                                            </div>
+
+                                            {/* Title & description */}
+                                            <div className="absolute inset-x-0 bottom-0 p-5">
+                                                <h3 className="text-2xl font-bold text-white mb-1 text-balance">
+                                                    {section.title}
+                                                </h3>
+                                                {section.description && (
+                                                    <p className="text-sm text-gray-300 line-clamp-2 text-pretty">
+                                                        {section.description}
+                                                    </p>
+                                                )}
+                                                <span className="inline-flex items-center gap-1.5 text-red-500 text-sm font-semibold mt-3 group-hover:gap-2.5 transition-all">
+                                                    Bekijk album
+                                                    <ArrowRight className="h-4 w-4" />
+                                                </span>
+                                            </div>
                                         </div>
-                                    )}
+                                    </Link>
                                 </motion.div>
                             ))}
                         </div>
