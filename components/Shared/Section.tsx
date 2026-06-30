@@ -1,13 +1,17 @@
+import { forwardRef } from "react";
+
 interface SectionProps {
     children: React.ReactNode;
     className?: string;
     id?: string;
 }
 
-export function Section({ children, className = "", id }: SectionProps) {
-    return (
-        <section id={id} className={`py-16 md:py-24 ${className}`}>
-            {children}
-        </section>
-    );
-}
+export const Section = forwardRef<HTMLElement, SectionProps>(
+    function Section({ children, className = "", id }, ref) {
+        return (
+            <section ref={ref} id={id} className={`py-16 md:py-24 ${className}`}>
+                {children}
+            </section>
+        );
+    }
+);
