@@ -161,7 +161,8 @@ export function AlbumView({ title, description, images, onClose }: AlbumViewProp
             {lightboxIndex !== null && (
                 <Lightbox
                     images={images.map((img) => img.image_url)}
-                    initialIndex={lightboxIndex}
+                    currentIndex={lightboxIndex}
+                    onNavigate={setLightboxIndex}
                     onClose={closeLightbox}
                     captions={images.map((img) => img.caption)}
                 />
