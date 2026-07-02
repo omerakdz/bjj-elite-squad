@@ -7,15 +7,16 @@ import { SITE_CONFIG } from "@/lib/constants";
 import { useState, useEffect, useRef } from "react";
 
 const HERO_IMAGES = [
-    "/images/group-photos/group1.jpeg",
+    "/images/group-photos/group-picture1.jpg",
     "/images/group-photos/group2.jpeg",
+    "/images/group-photos/group1.jpeg",
     "/images/group-photos/group3.jpeg",
 ];
 
 export function Hero() {
     const [currentSlide, setCurrentSlide] = useState(0);
     const containerRef = useRef<HTMLDivElement>(null);
-    
+
     // Parallax scroll effect - the image moves slower than the scroll
     const { scrollY } = useScroll();
     const y = useTransform(scrollY, [0, 1000], [0, 400]);
@@ -33,7 +34,7 @@ export function Hero() {
     return (
         <div ref={containerRef} className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
             {/* Background Image with Parallax Effect */}
-            <motion.div 
+            <motion.div
                 className="absolute inset-0 z-0"
                 style={{ y, scale }}
             >
@@ -56,7 +57,7 @@ export function Hero() {
             </motion.div>
 
             {/* Content with fade on scroll */}
-            <motion.div 
+            <motion.div
                 className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center"
                 style={{ opacity }}
             >

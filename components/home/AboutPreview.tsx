@@ -144,7 +144,7 @@ export function AboutPreview() {
                             viewport={{ once: true }}
                         >
                             <Link
-                                href="/coaches"
+                                href="/about"
                                 className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-200 group"
                             >
                                 <span>Leer ons kennen</span>
