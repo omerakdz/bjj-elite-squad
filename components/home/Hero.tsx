@@ -15,12 +15,24 @@ const HERO_IMAGES = [
 
 export function Hero() {
     const [currentSlide, setCurrentSlide] = useState(0);
+    const [isMobile, setIsMobile] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
+    // Check if mobile on mount
+    useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
+
     // Parallax scroll effect - the image moves slower than the scroll
+    // Disable parallax on mobile to prevent over-zooming
     const { scrollY } = useScroll();
-    const y = useTransform(scrollY, [0, 1000], [0, 400]);
-    const scale = useTransform(scrollY, [0, 1000], [1, 1.2]);
+    const y = useTransform(scrollY, [0, 1000], isMobile ? [0, 0] : [0, 400]);
+    const scale = useTransform(scrollY, [0, 1000], isMobile ? [1, 1] : [1, 1.2]);
     const opacity = useTransform(scrollY, [0, 600], [1, 0]);
 
     useEffect(() => {
@@ -43,12 +55,15 @@ export function Hero() {
                         key={currentSlide}
                         src={HERO_IMAGES[currentSlide]}
                         alt="BJJ Elite Squad"
-                        initial={{ opacity: 0, scale: 1.1 }}
+                        initial={{ opacity: 0, scale: isMobile ? 1 : 1.1 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 1.5 }}
-                        className="absolute inset-0 w-full h-full object-cover object-center"
-                        style={{ objectFit: 'cover', objectPosition: 'center' }}
+                        className="absolute inset-0 w-full h-full object-cover"
+                        style={{
+                            objectFit: 'cover',
+                            objectPosition: isMobile ? 'center 30%' : 'center center'
+                        }}
                     />
                 </AnimatePresence>
                 {/* Gradient Overlay */}
