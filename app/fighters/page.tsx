@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "motion/react";
-import { KIDS_FIGHTERS, ADULT_FIGHTERS } from "@/lib/constants";
+import Image from "next/image";
 import { Container } from "@/components/Shared/Container";
 import { Section } from "@/components/Shared/Section";
 import { Heading } from "@/components/Shared/Heading";
 import { Trophy, Scale, Award, Target, ChevronLeft, ChevronRight, Edit, Plus, Trash2 } from "lucide-react";
 import { getBeltColor } from "@/lib/utils";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { EditFighterModal } from "@/components/EditFighterModal";
 import { AddFighterModal } from "@/components/AddFighterModal";
 import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
@@ -20,8 +20,8 @@ export default function FightersPage() {
     const [category, setCategory] = useState<"kids" | "adults">("adults");
     const [kidsPage, setKidsPage] = useState(0);
     const [adultsPage, setAdultsPage] = useState(0);
-    const [kidsFighters, setKidsFighters] = useState<Fighter[]>(KIDS_FIGHTERS);
-    const [adultsFighters, setAdultsFighters] = useState<Fighter[]>(ADULT_FIGHTERS);
+    const [kidsFighters, setKidsFighters] = useState<Fighter[]>([]);
+    const [adultsFighters, setAdultsFighters] = useState<Fighter[]>([]);
     const [selectedFighter, setSelectedFighter] = useState<Fighter | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -29,6 +29,22 @@ export default function FightersPage() {
     const [fighterToDelete, setFighterToDelete] = useState<{ id: number; name: string } | null>(null);
     const { isAdminMode, getAuthHeaders } = useAdmin();
     const FIGHTERS_PER_PAGE = 6;
+    const gridRef = useRef<HTMLDivElement>(null);
+
+    // Preload all images on mount to prevent loading lag
+    useEffect(() => {
+        const preloadImages = () => {
+            const allFighters = [...kidsFighters, ...adultsFighters];
+            allFighters.forEach((fighter) => {
+                const img = new window.Image();
+                img.src = fighter.image;
+            });
+        };
+
+        if (kidsFighters.length > 0 || adultsFighters.length > 0) {
+            preloadImages();
+        }
+    }, [kidsFighters, adultsFighters]);
 
     // Load fighter data from Supabase on mount
     useEffect(() => {
@@ -43,31 +59,31 @@ export default function FightersPage() {
                 const adultsResponse = await fetch("/api/fighters?category=adults");
                 const adultsData = await adultsResponse.json();
 
-                // Use Supabase data if available, otherwise fallback to constants
+                // Use Supabase data if available
                 if (kidsData.success) {
                     // Sort by ID to maintain consistent order
                     const sortedKids = kidsData.data.length > 0
                         ? [...kidsData.data].sort((a: Fighter, b: Fighter) => a.id - b.id)
-                        : KIDS_FIGHTERS;
+                        : [];
                     setKidsFighters(sortedKids);
                 } else {
-                    setKidsFighters(KIDS_FIGHTERS);
+                    setKidsFighters([]);
                 }
 
                 if (adultsData.success) {
                     // Sort by ID to maintain consistent order
                     const sortedAdults = adultsData.data.length > 0
                         ? [...adultsData.data].sort((a: Fighter, b: Fighter) => a.id - b.id)
-                        : ADULT_FIGHTERS;
+                        : [];
                     setAdultsFighters(sortedAdults);
                 } else {
-                    setAdultsFighters(ADULT_FIGHTERS);
+                    setAdultsFighters([]);
                 }
             } catch (error) {
                 console.error("Error loading fighter data:", error);
-                // Fallback to constants if API fails
-                setKidsFighters(KIDS_FIGHTERS);
-                setAdultsFighters(ADULT_FIGHTERS);
+                // Set empty arrays if API fails
+                setKidsFighters([]);
+                setAdultsFighters([]);
             } finally {
                 setIsLoading(false);
             }
@@ -88,18 +104,18 @@ export default function FightersPage() {
                 const adultsResponse = await fetch("/api/fighters?category=adults");
                 const adultsData = await adultsResponse.json();
 
-                // Use Supabase data if available, otherwise fallback to constants
+                // Use Supabase data if available
                 if (kidsData.success) {
                     const sortedKids = kidsData.data.length > 0
                         ? [...kidsData.data].sort((a: Fighter, b: Fighter) => a.id - b.id)
-                        : KIDS_FIGHTERS;
+                        : [];
                     setKidsFighters(sortedKids);
                 }
 
                 if (adultsData.success) {
                     const sortedAdults = adultsData.data.length > 0
                         ? [...adultsData.data].sort((a: Fighter, b: Fighter) => a.id - b.id)
-                        : ADULT_FIGHTERS;
+                        : [];
                     setAdultsFighters(sortedAdults);
                 }
             } catch (error) {
@@ -243,6 +259,17 @@ export default function FightersPage() {
     const currentTotalPages = category === "kids" ? kidsTotalPages : adultsTotalPages;
     const setCurrentPage = category === "kids" ? setKidsPage : setAdultsPage;
 
+    // Scroll to grid when page changes
+    const handlePageChange = (newPage: number) => {
+        setCurrentPage(newPage);
+        // Smooth scroll to fighters grid
+        if (gridRef.current) {
+            const yOffset = -100; // offset for fixed header
+            const y = gridRef.current.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+    };
+
     return (
         <div className="pt-20">
             {/* Edit Fighter Modal */}
@@ -381,10 +408,10 @@ export default function FightersPage() {
                     />
 
                     {/* Fighters Grid */}
-                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+                    <div ref={gridRef} className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 min-h-[600px] md:min-h-[800px]">
                         {currentFighters.map((fighter, index) => (
                             <FighterCard
-                                key={fighter.id}
+                                key={`${fighter.id}-${currentPage}`}
                                 fighter={fighter}
                                 index={index}
                                 onClick={() => handleFighterClick(fighter)}
@@ -398,7 +425,7 @@ export default function FightersPage() {
                     {currentTotalPages > 1 && (
                         <div className="flex items-center justify-center gap-2 md:gap-4 mt-8 md:mt-12">
                             <button
-                                onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
+                                onClick={() => handlePageChange(Math.max(0, currentPage - 1))}
                                 disabled={currentPage === 0}
                                 className="p-2 md:p-3 rounded-full bg-zinc-900 border border-zinc-800 hover:border-red-600/50 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-zinc-800 transition-all duration-200"
                             >
@@ -409,7 +436,7 @@ export default function FightersPage() {
                                 {Array.from({ length: currentTotalPages }).map((_, i) => (
                                     <button
                                         key={i}
-                                        onClick={() => setCurrentPage(i)}
+                                        onClick={() => handlePageChange(i)}
                                         className={`w-2 h-2 md:w-3 md:h-3 rounded-full transition-all duration-200 ${i === currentPage
                                             ? "bg-red-600 w-6 md:w-8"
                                             : "bg-zinc-700 hover:bg-zinc-600"
@@ -419,7 +446,7 @@ export default function FightersPage() {
                             </div>
 
                             <button
-                                onClick={() => setCurrentPage((p) => Math.min(currentTotalPages - 1, p + 1))}
+                                onClick={() => handlePageChange(Math.min(currentTotalPages - 1, currentPage + 1))}
                                 disabled={currentPage === currentTotalPages - 1}
                                 className="p-2 md:p-3 rounded-full bg-zinc-900 border border-zinc-800 hover:border-red-600/50 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-zinc-800 transition-all duration-200"
                             >
@@ -522,9 +549,8 @@ function FighterCard({ fighter, index, onClick, isAdminMode, onDelete }: Fighter
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1, duration: 0.5 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.05, duration: 0.3 }}
             onClick={onClick}
             className="group bg-zinc-900 border border-zinc-800 rounded-xl md:rounded-2xl overflow-hidden hover:border-red-600/50 transition-all duration-300 hover:shadow-xl hover:shadow-red-600/10 cursor-pointer relative"
         >
@@ -553,16 +579,20 @@ function FighterCard({ fighter, index, onClick, isAdminMode, onDelete }: Fighter
             <div className="relative h-48 md:h-80 bg-linear-to-br from-zinc-800 to-zinc-900 overflow-hidden">
                 <div className="absolute inset-0 bg-linear-to-t from-zinc-900 via-transparent to-transparent" />
                 <div className="absolute inset-0 flex items-center justify-center pt-4 md:pt-12">
-                    <div className="w-28 h-28 md:w-48 md:h-48 bg-linear-to-br from-red-600 to-red-700 rounded-full overflow-hidden border-2 md:border-4 border-red-600 flex items-center justify-center">
-                        <img
+                    <div className="w-28 h-28 md:w-48 md:h-48 bg-linear-to-br from-red-600 to-red-700 rounded-full overflow-hidden border-2 md:border-4 border-red-600 flex items-center justify-center relative">
+                        <Image
                             src={fighter.image}
                             alt={fighter.name}
-                            className="w-full h-full object-cover"
+                            fill
+                            sizes="(max-width: 768px) 112px, 192px"
+                            className="object-cover"
                             style={{
                                 transform: fighter.imageScale ? `scale(${fighter.imageScale})` : undefined,
                                 transformOrigin: 'center center',
                                 objectPosition: fighter.imagePosition || 'center',
                             }}
+                            priority
+                            quality={85}
                         />
                     </div>
                 </div>
