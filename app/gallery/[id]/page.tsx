@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { Container } from "@/components/Shared/Container";
 import { Section } from "@/components/Shared/Section";
@@ -114,10 +115,12 @@ export default function AlbumPage() {
                   className="group relative aspect-square overflow-hidden rounded-xl bg-zinc-900 cursor-pointer"
                   aria-label={`Bekijk foto ${index + 1}`}
                 >
-                  <img
+                  <Image
                     src={image.image_url}
-                    alt={image.caption || `Foto ${index + 1}`}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    alt={image.caption || `BJJ Elite Squad training foto ${index + 1}`}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    sizes="(max-width: 768px) 50vw, 25vw"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300" />

@@ -5,8 +5,12 @@ export const SITE_CONFIG = {
   tagline: "Brazilian Jiu-Jitsu • No-Gi • Freestyle Wrestling",
   description:
     "Professionele Brazilian Jiu-Jitsu training in Antwerpen. Gi, No-Gi en Open Mat voor alle niveaus.",
+  url: "https://esbjj.be",
+  ogImage: "/images/bjj-elite-squad-logo.jpg",
+  twitterHandle: "@bjj_elite_squad",
   contact: {
     email: env.CONTACT_EMAIL || "Khamzat.isayev@hotmail.com",
+    phone: "+32 466 44 68 55",
     instagram: "@bjj_elite_squad",
     address:
       "Lier (Kesselsesteenweg 87, 2500 Lier) & Hoboken (Hertoglei 1, 2660 Antwerpen)",
@@ -15,11 +19,47 @@ export const SITE_CONFIG = {
     {
       name: "Lier",
       address: "Kesselsesteenweg 87, 2500 Lier",
+      city: "Lier",
+      postalCode: "2500",
+      country: "België",
+      lat: 51.1319,
+      lng: 4.5699,
+      googleMapsUrl:
+        "https://maps.google.com/?q=Kesselsesteenweg+87,+2500+Lier",
     },
     {
       name: "Hoboken",
       address: "Hertoglei 1, 2660 Antwerpen",
+      city: "Hoboken",
+      postalCode: "2660",
+      country: "België",
+      lat: 51.1772,
+      lng: 4.3483,
+      googleMapsUrl: "https://maps.google.com/?q=Hertoglei+1,+2660+Antwerpen",
     },
+  ],
+  openingHours: {
+    monday: null,
+    tuesday: "18:30-20:00",
+    wednesday: "15:00-17:00",
+    thursday: "18:30-20:00",
+    friday: null,
+    saturday: "10:00-17:30",
+    sunday: "15:00-17:30",
+  },
+  foundedYear: 2021,
+  keywords: [
+    "BJJ",
+    "Brazilian Jiu-Jitsu",
+    "No-Gi",
+    "Grappling",
+    "MMA",
+    "Martial Arts",
+    "Wrestling",
+    "Jiu-Jitsu Lier",
+    "Jiu-Jitsu Antwerpen",
+    "BJJ Belgium",
+    "Vechtsport Antwerpen",
   ],
 };
 

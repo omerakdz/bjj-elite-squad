@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { Container } from "@/components/Shared/Container";
@@ -287,10 +288,12 @@ export default function GalleryPage() {
                                     <Link href={`/gallery/${section.id}`} className="block">
                                         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 border border-zinc-800 group-hover:border-zinc-600 transition-all duration-300">
                                             {section.images.length > 0 ? (
-                                                <img
+                                                <Image
                                                     src={section.images[0].image_url}
-                                                    alt={section.title}
-                                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                                    alt={`${section.title} - BJJ Elite Squad galerij`}
+                                                    fill
+                                                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                                     loading="lazy"
                                                 />
                                             ) : (

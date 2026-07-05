@@ -1,5 +1,15 @@
+import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { generateMetadata as genMeta } from "@/lib/seo";
+
+export const metadata: Metadata = genMeta({
+    title: "Over Ons - Onze Missie en Filosofie",
+    description:
+        "Leer meer over BJJ Elite Squad. Discipline, respect en groei staan centraal in onze academy. Een hechte gemeenschap voor beginners en ervaren vechters.",
+    path: "/about",
+    keywords: ["BJJ academy België", "Jiu-Jitsu school Antwerpen", "BJJ community"],
+});
 
 export default function AboutPage() {
     return (
@@ -48,11 +58,11 @@ export default function AboutPage() {
                         <div className="relative w-full max-w-md">
                             <Image
                                 src="/images/bjj-elite-squad-logo.jpg"
-                                alt="BJJ Elite Squad Logo"
+                                alt="BJJ Elite Squad - Brazilian Jiu-Jitsu academy logo Lier en Antwerpen"
                                 width={500}
                                 height={500}
                                 className="rounded-2xl shadow-2xl shadow-red-900/20"
-                                priority
+                                sizes="(max-width: 768px) 100vw, 500px"
                             />
                         </div>
                     </div>

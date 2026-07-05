@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { COACHES } from "@/lib/constants";
 import { Container } from "@/components/Shared/Container";
@@ -64,11 +65,14 @@ export default function CoachesPage() {
                                     <div className="relative lg:w-1/2 h-96 lg:h-[28rem] bg-gradient-to-br from-zinc-800 to-zinc-900 overflow-hidden">
                                         <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent" />
                                         <div className="absolute inset-0 flex items-center justify-center pt-20 lg:pt-32 pb-8 lg:pb-12 bjj">
-                                            <div className="w-80 h-80 rounded-full overflow-hidden border-4 border-red-600 shadow-2xl shadow-red-600/50">
-                                                <img
+                                            <div className="relative w-80 h-80 rounded-full overflow-hidden border-4 border-red-600 shadow-2xl shadow-red-600/50">
+                                                <Image
                                                     src={coach.image}
-                                                    alt={coach.name}
-                                                    className="w-full h-full object-cover"
+                                                    alt={`${coach.name} - ${coach.belt} BJJ coach bij BJJ Elite Squad`}
+                                                    fill
+                                                    className="object-cover"
+                                                    sizes="(max-width: 768px) 100vw, 50vw"
+                                                    priority
                                                 />
                                             </div>
                                         </div>
@@ -146,11 +150,13 @@ export default function CoachesPage() {
                                 <div className="relative h-72 bg-gradient-to-br from-zinc-800 to-zinc-900 overflow-hidden">
                                     <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent" />
                                     <div className="absolute inset-0 flex items-center justify-center pt-16">
-                                        <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-zinc-700 shadow-xl">
-                                            <img
+                                        <div className="relative w-40 h-40 rounded-full overflow-hidden border-4 border-zinc-700 shadow-xl">
+                                            <Image
                                                 src={coach.image}
-                                                alt={coach.name}
-                                                className="w-full h-full object-cover object-top"
+                                                alt={`${coach.name} - ${coach.belt} BJJ assistent coach bij BJJ Elite Squad`}
+                                                fill
+                                                className="object-cover object-top"
+                                                sizes="(max-width: 768px) 160px, 160px"
                                             />
                                         </div>
                                     </div>

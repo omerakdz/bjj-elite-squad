@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
 import { ArrowRight, Play } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -51,20 +52,27 @@ export function Hero() {
                 style={{ y, scale }}
             >
                 <AnimatePresence mode="wait">
-                    <motion.img
+                    <motion.div
                         key={currentSlide}
-                        src={HERO_IMAGES[currentSlide]}
-                        alt="BJJ Elite Squad"
-                        initial={{ opacity: 0, scale: isMobile ? 1 : 1.1 }}
-                        animate={{ opacity: 1, scale: 1 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 1.5 }}
-                        className="absolute inset-0 w-full h-full object-cover"
-                        style={{
-                            objectFit: 'cover',
-                            objectPosition: isMobile ? 'center 30%' : 'center center'
-                        }}
-                    />
+                        className="absolute inset-0"
+                    >
+                        <Image
+                            src={HERO_IMAGES[currentSlide]}
+                            alt={`BJJ Elite Squad training - ${currentSlide === 0 ? 'Groepsfoto team' : currentSlide === 1 ? 'Team tijdens training' : currentSlide === 2 ? 'Groepsfoto academy' : 'Team event'}`}
+                            fill
+                            priority={currentSlide === 0} // Priority only for first image
+                            quality={85}
+                            sizes="100vw"
+                            className="object-cover"
+                            style={{
+                                objectPosition: isMobile ? 'center 30%' : 'center center'
+                            }}
+                        />
+                    </motion.div>
                 </AnimatePresence>
                 {/* Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black z-10" />
