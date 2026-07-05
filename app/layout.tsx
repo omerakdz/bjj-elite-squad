@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CookieBanner } from "@/components/CookieBanner";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { SITE_CONFIG } from "@/lib/constants";
 import { AdminProvider } from "@/contexts/AdminContext";
 import {
@@ -99,6 +100,7 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} antialiased bg-black text-white`}>
         <AdminProvider>
+          <GoogleAnalytics />
           <Navbar />
           <main className="min-h-screen">
             {children}

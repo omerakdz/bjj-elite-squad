@@ -57,8 +57,10 @@ export default function PrivacyPage() {
                     admin modus status. Deze gegevens verlaten nooit uw apparaat.
                   </p>
                   <p className="leading-relaxed">
-                    <strong className="text-white">Geen tracking:</strong> We gebruiken geen
-                    analytics, tracking cookies of externe tracking services.
+                    <strong className="text-white">Google Analytics:</strong> We gebruiken Google
+                    Analytics 4 om bezoekersstatistieken te verzamelen (pagina views, gebruikersgedrag).
+                    Deze data wordt geanonimiseerd en alleen verzameld met uw expliciete toestemming
+                    via de cookie banner.
                   </p>
                   <p className="leading-relaxed">
                     <strong className="text-white">Contactformulier:</strong> Als u het
@@ -75,20 +77,29 @@ export default function PrivacyPage() {
                     <Cookie className="h-6 w-6 text-red-500" />
                   </div>
                   <div>
-                    <h2 className="text-2xl font-bold text-white mb-2">3. Cookies</h2>
+                    <h2 className="text-2xl font-bold text-white mb-2">3. Cookies en Tracking</h2>
                   </div>
                 </div>
                 <div className="space-y-4 text-gray-400">
                   <p className="leading-relaxed">
-                    We gebruiken alleen essentiële lokale opslag (geen cookies) voor:
+                    <strong className="text-white">Essentiële lokale opslag:</strong>
                   </p>
                   <ul className="list-disc list-inside space-y-2 ml-4">
                     <li>Onthouden van uw cookie-keuze</li>
                     <li>Admin modus sessie (alleen voor trainers)</li>
                   </ul>
-                  <p className="leading-relaxed">
-                    Deze gegevens worden alleen lokaal op uw apparaat opgeslagen en worden niet
-                    naar een server gestuurd.
+                  <p className="leading-relaxed mt-4">
+                    <strong className="text-white">Analytics Cookies (opt-in):</strong>
+                  </p>
+                  <ul className="list-disc list-inside space-y-2 ml-4">
+                    <li><strong className="text-white">Google Analytics (_ga, _gid):</strong> Voor het meten van website verkeer en gebruikersgedrag</li>
+                    <li>IP-adressen worden geanonimiseerd (laatste octet verwijderd)</li>
+                    <li>Bewaartermijn: 2 jaar (Google Analytics cookies)</li>
+                    <li>Alleen actief na uw expliciete toestemming</li>
+                  </ul>
+                  <p className="leading-relaxed mt-4">
+                    U kunt uw cookie voorkeuren op elk moment wijzigen door uw lokale opslag te wissen
+                    in uw browser instellingen. De cookie banner zal dan opnieuw verschijnen.
                   </p>
                 </div>
               </div>
@@ -171,9 +182,18 @@ export default function PrivacyPage() {
                 <h2 className="text-2xl font-bold text-white mb-4">7. Externe diensten</h2>
                 <div className="space-y-4 text-gray-400">
                   <p className="leading-relaxed">
-                    Onze website gebruikt de volgende externe dienst:
+                    Onze website gebruikt de volgende externe diensten:
                   </p>
-                  <ul className="list-disc list-inside space-y-2 ml-4">
+                  <ul className="list-disc list-inside space-y-3 ml-4">
+                    <li>
+                      <strong className="text-white">Google Analytics:</strong> Voor het analyseren van
+                      website verkeer en gebruikersgedrag. Data wordt geanonimiseerd en alleen verzameld
+                      met uw toestemming. Privacybeleid:
+                      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
+                        className="text-red-500 hover:text-red-400 underline ml-1">
+                        Google Privacy Policy
+                      </a>
+                    </li>
                     <li>
                       <strong className="text-white">Supabase:</strong> Voor het opslaan van
                       publieke informatie over onze vechters en galerij foto's. Deze gegevens zijn

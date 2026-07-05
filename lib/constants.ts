@@ -61,9 +61,13 @@ export const SITE_CONFIG = {
     "BJJ Belgium",
     "Vechtsport Antwerpen",
   ],
+  analytics: {
+    measurementId: "G-G8NNCE2E4V", // Google Analytics 4
+    streamId: "15204359962",
+  },
 };
 
-export const PRIVACY_POLICY_LAST_UPDATED = "30 juni 2026";
+export const PRIVACY_POLICY_LAST_UPDATED = "5 juli 2026";
 
 export const NAVIGATION = [
   { name: "Home", href: "/" },

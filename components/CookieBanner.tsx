@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Cookie, X } from "lucide-react";
 import Link from "next/link";
+import { initGA, disableGA } from "@/lib/analytics";
 
 export function CookieBanner() {
   const [showBanner, setShowBanner] = useState(false);
@@ -15,6 +16,9 @@ export function CookieBanner() {
     const consent = localStorage.getItem("cookieConsent");
     if (!consent) {
       setShowBanner(true);
+    } else if (consent === "accepted") {
+      // Initialize GA if consent was previously given
+      initGA();
     }
   }, []);
 
@@ -22,12 +26,16 @@ export function CookieBanner() {
     localStorage.setItem("cookieConsent", "accepted");
     localStorage.setItem("cookieConsentDate", new Date().toISOString());
     setShowBanner(false);
+    // Initialize Google Analytics
+    initGA();
   };
 
   const handleDecline = () => {
     localStorage.setItem("cookieConsent", "declined");
     localStorage.setItem("cookieConsentDate", new Date().toISOString());
     setShowBanner(false);
+    // Disable Google Analytics
+    disableGA();
   };
 
   if (!isClient) return null;
@@ -56,9 +64,14 @@ export function CookieBanner() {
                   Cookie Instellingen
                 </h3>
                 <p className="text-sm text-gray-400">
-                  Wij gebruiken cookies om je ervaring op onze website te verbeteren.
-                  Deze cookies worden alleen lokaal opgeslagen en bevatten geen persoonlijke gegevens.
-                  We gebruiken ze om je voorkeuren te onthouden (zoals admin modus).{" "}
+                  Wij gebruiken cookies en Google Analytics om je ervaring te verbeteren en onze website te analyseren.
+                  Door te accepteren, ga je akkoord met:
+                </p>
+                <ul className="text-sm text-gray-400 list-disc list-inside space-y-1 ml-2">
+                  <li>Lokale opslag voor voorkeuren (admin modus, cookie keuze)</li>
+                  <li>Google Analytics voor bezoekersstatistieken (geanonimiseerd)</li>
+                </ul>
+                <p className="text-sm text-gray-400">
                   <Link
                     href="/privacy"
                     className="text-red-500 hover:text-red-400 underline"
