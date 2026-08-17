@@ -6,6 +6,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
 import { ArrowRight, Play } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 import { useState, useEffect, useRef } from "react";
+import { TrainingBreakBanner } from "../Shared/TrainingBreakBanner";
 
 const HERO_IMAGES = [
     "/images/group-photos/group-picture1.jpg",
