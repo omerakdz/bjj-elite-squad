@@ -11,7 +11,7 @@ const legendItems = [
 
 export function ScheduleLegend() {
     return (
-        <Section className="bg-zinc-950 py-8">
+        <Section className="bg-zinc-950 !py-6">
             <Container>
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}

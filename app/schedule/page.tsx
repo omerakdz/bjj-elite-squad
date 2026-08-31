@@ -17,7 +17,7 @@ export default function SchedulePage() {
             <ScheduleHero />
             <ScheduleLegend />
 
-            <Section className="bg-zinc-950">
+            <Section className="bg-zinc-950 !pt-8">
                 <Container>
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
