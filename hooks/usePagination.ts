@@ -1,8 +1,5 @@
 import { useState, useRef } from "react";
-
-interface UsePaginationOptions {
-  itemsPerPage: number;
-}
+import type { UsePaginationOptions } from "@/types";
 
 export function usePagination<T>({ itemsPerPage }: UsePaginationOptions) {
   const [currentPage, setCurrentPage] = useState(0);

@@ -9,21 +9,7 @@ import { ArrowLeft, Camera } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-
-interface GalleryImage {
-  id: number;
-  image_url: string;
-  caption: string | null;
-  order_index: number;
-}
-
-interface GallerySection {
-  id: number;
-  title: string;
-  description: string | null;
-  order_index: number;
-  images: GalleryImage[];
-}
+import type { GalleryImage, GallerySection } from "@/types";
 
 export default function AlbumPage() {
   const params = useParams();

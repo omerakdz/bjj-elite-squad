@@ -2,21 +2,7 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { Images, Trash2, ArrowRight } from "lucide-react";
-
-interface GalleryImage {
-    id: number;
-    image_url: string;
-    caption: string | null;
-    order_index: number;
-}
-
-interface GallerySection {
-    id: number;
-    title: string;
-    description: string | null;
-    order_index: number;
-    images: GalleryImage[];
-}
+import type { GalleryImage, GallerySection } from "@/types";
 
 interface GallerySectionCardProps {
     section: GallerySection;

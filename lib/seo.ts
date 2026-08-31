@@ -1,14 +1,6 @@
 import { Metadata } from "next";
 import { SITE_CONFIG } from "./constants";
-
-interface SEOProps {
-  title: string;
-  description: string;
-  path: string;
-  keywords?: string[];
-  ogImage?: string;
-  noIndex?: boolean;
-}
+import type { SEOProps } from "@/types";
 
 /**
  * Generate complete metadata for a page
@@ -111,39 +103,39 @@ export function generateLocalBusinessSchema() {
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday"],
+        opens: "19:00",
+        closes: "20:30",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Tuesday"],
-        opens: "18:30",
-        closes: "20:00",
+        opens: "17:00",
+        closes: "18:30",
       },
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Wednesday"],
-        opens: "15:00",
-        closes: "17:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Thursday"],
-        opens: "18:30",
-        closes: "20:00",
+        opens: "19:00",
+        closes: "20:30",
       },
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Saturday"],
-        opens: "10:00",
-        closes: "17:30",
+        opens: "12:00",
+        closes: "15:30",
       },
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Sunday"],
-        opens: "15:00",
-        closes: "17:30",
+        opens: "16:00",
+        closes: "18:00",
       },
     ],
     sport: "Brazilian Jiu-Jitsu",
     areaServed: {
       "@type": "City",
-      name: "Antwerpen",
+      name: "Mortsel",
     },
   };
 }

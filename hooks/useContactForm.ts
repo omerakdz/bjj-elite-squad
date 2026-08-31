@@ -1,11 +1,5 @@
 import { useState } from "react";
-
-interface ContactFormData {
-  name: string;
-  email: string;
-  message: string;
-  interest: string;
-}
+import type { ContactFormData } from "@/types";
 
 type SubmitStatus = "idle" | "success" | "error";
 

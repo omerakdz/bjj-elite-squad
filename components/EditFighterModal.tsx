@@ -5,16 +5,7 @@ import { Upload, Loader2 } from "lucide-react";
 import { useAdmin } from "@/contexts/AdminContext";
 import { X, Save, AlertCircle } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-
-interface Fighter {
-    id: number;
-    name: string;
-    age: number;
-    belt: string;
-    weightClass: string;
-    specialty: string;
-    image: string;
-}
+import type { Fighter } from "@/types";
 
 interface EditFighterModalProps {
     fighter: Fighter | null;

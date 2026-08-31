@@ -1,10 +1,6 @@
 import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
-
-interface FaqItem {
-    question: string;
-    answer: string;
-}
+import type { FaqItem } from "@/types";
 
 interface FaqSectionProps {
     faqItems: FaqItem[];

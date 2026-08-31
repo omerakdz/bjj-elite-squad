@@ -4,13 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X, ArrowLeft, Image as ImageIcon } from "lucide-react";
 import { Lightbox } from "./Lightbox";
-
-interface GalleryImage {
-    id: number;
-    image_url: string;
-    caption: string | null;
-    order_index: number;
-}
+import type { GalleryImage } from "@/types";
 
 interface AlbumViewProps {
     title: string;

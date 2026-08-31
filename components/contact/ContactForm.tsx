@@ -1,13 +1,7 @@
 import { motion } from "motion/react";
 import { Send } from "lucide-react";
 import { FormStatusMessage } from "./FormStatusMessage";
-
-interface ContactFormData {
-    name: string;
-    email: string;
-    message: string;
-    interest: string;
-}
+import type { ContactFormData } from "@/types";
 
 interface ContactFormProps {
     formData: ContactFormData;

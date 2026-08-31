@@ -4,10 +4,9 @@ import { Container } from "@/components/Shared/Container";
 import { Section } from "@/components/Shared/Section";
 
 const legendItems = [
-    { color: "bg-blue-600", label: "Gi Jiu-Jitsu" },
-    { color: "bg-red-600", label: "No-Gi Jiu-Jitsu" },
-    { color: "bg-yellow-600", label: "Wrestling" },
-    { color: "bg-gray-600", label: "Open Mat / Sparring" },
+    { color: "bg-red-600", label: "Boxing" },
+    { color: "bg-blue-600", label: "MMA" },
+    { color: "bg-yellow-600", label: "Wrestling + Grappling" },
 ];
 
 export function ScheduleLegend() {

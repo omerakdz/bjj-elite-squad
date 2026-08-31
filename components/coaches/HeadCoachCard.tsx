@@ -2,17 +2,7 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import { Award } from "lucide-react";
 import { getBeltColor } from "@/lib/utils";
-
-interface Coach {
-    id: string;
-    name: string;
-    belt: string;
-    years: string;
-    specialization: string;
-    bio: string;
-    achievements: string[];
-    image: string;
-}
+import type { Coach } from "@/types";
 
 interface HeadCoachCardProps {
     coach: Coach;

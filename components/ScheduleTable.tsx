@@ -10,39 +10,36 @@ interface ScheduleTableProps {
 
 export function ScheduleTable({ compact = false }: ScheduleTableProps) {
     const getTypeColor = (type: string) => {
-        switch (type.toLowerCase()) {
-            case "gi":
-                return {
-                    bg: "bg-blue-600/20",
-                    text: "text-blue-400",
-                    border: "border-blue-600/30"
-                };
-            case "no-gi":
-                return {
-                    bg: "bg-red-600/20",
-                    text: "text-red-400",
-                    border: "border-red-600/30"
-                };
-            case "wrestling":
-                return {
-                    bg: "bg-yellow-600/20",
-                    text: "text-yellow-400",
-                    border: "border-yellow-600/30"
-                };
-            case "sparring":
-            case "open mat":
-                return {
-                    bg: "bg-gray-600/20",
-                    text: "text-gray-400",
-                    border: "border-gray-600/30"
-                };
-            default:
-                return {
-                    bg: "bg-gray-600/20",
-                    text: "text-gray-400",
-                    border: "border-gray-600/30"
-                };
+        const lowerType = type.toLowerCase();
+
+        if (lowerType === "boxing") {
+            return {
+                bg: "bg-red-600/20",
+                text: "text-red-400",
+                border: "border-red-600/30"
+            };
         }
+        if (lowerType === "mma") {
+            return {
+                bg: "bg-blue-600/20",
+                text: "text-blue-400",
+                border: "border-blue-600/30"
+            };
+        }
+        if (lowerType.includes("wrestling") || lowerType.includes("grappling")) {
+            return {
+                bg: "bg-yellow-600/20",
+                text: "text-yellow-400",
+                border: "border-yellow-600/30"
+            };
+        }
+
+        // Default
+        return {
+            bg: "bg-gray-600/20",
+            text: "text-gray-400",
+            border: "border-gray-600/30"
+        };
     };
 
     const today = new Date().getDay();

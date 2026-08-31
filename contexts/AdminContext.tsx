@@ -1,13 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, ReactNode, useEffect } from "react";
-
-interface AdminContextType {
-  isAdminMode: boolean;
-  setIsAdminMode: (value: boolean) => void;
-  verifyPin: (pin: string) => Promise<boolean>;
-  getAuthHeaders: () => Record<string, string>;
-}
+import type { AdminContextType } from "@/types";
 
 const AdminContext = createContext<AdminContextType | undefined>(undefined);
 

@@ -3,14 +3,7 @@
 import { useState, useEffect } from "react";
 import { X, Bug, Trash2, Copy, Check } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-
-interface LogEntry {
-    id: number;
-    timestamp: string;
-    type: "info" | "error" | "success" | "warning";
-    message: string;
-    details?: any;
-}
+import type { LogEntry } from "@/types";
 
 // Global log storage
 let globalLogs: LogEntry[] = [];
@@ -110,8 +103,8 @@ export function DebugLogger({ isAdminMode }: DebugLoggerProps) {
                 animate={{ scale: 1 }}
                 onClick={() => setIsOpen(!isOpen)}
                 className={`fixed bottom-6 right-6 z-50 p-4 rounded-full shadow-2xl transition-all ${hasErrors
-                        ? "bg-red-600 hover:bg-red-700 animate-pulse"
-                        : "bg-zinc-800 hover:bg-zinc-700"
+                    ? "bg-red-600 hover:bg-red-700 animate-pulse"
+                    : "bg-zinc-800 hover:bg-zinc-700"
                     }`}
             >
                 <Bug className="h-6 w-6 text-white" />

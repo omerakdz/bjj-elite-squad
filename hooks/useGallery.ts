@@ -1,20 +1,6 @@
 import { useState, useEffect } from "react";
 import { useAdmin } from "@/contexts/AdminContext";
-
-interface GalleryImage {
-  id: number;
-  image_url: string;
-  caption: string | null;
-  order_index: number;
-}
-
-interface GallerySection {
-  id: number;
-  title: string;
-  description: string | null;
-  order_index: number;
-  images: GalleryImage[];
-}
+import type { GalleryImage, GallerySection } from "@/types";
 
 export function useGallery() {
   const [sections, setSections] = useState<GallerySection[]>([]);
