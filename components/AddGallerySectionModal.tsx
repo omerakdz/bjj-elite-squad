@@ -7,11 +7,13 @@ import { useAdmin } from "@/contexts/AdminContext";
 import { debugLog } from "@/components/DebugLogger";
 
 interface AddGallerySectionModalProps {
+  isOpen: boolean;
   onClose: () => void;
   onSuccess: () => void;
 }
 
 export function AddGallerySectionModal({
+  isOpen,
   onClose,
   onSuccess,
 }: AddGallerySectionModalProps) {
@@ -263,6 +265,8 @@ export function AddGallerySectionModal({
       setIsUploading(false);
     }
   };
+
+  if (!isOpen) return null;
 
   return (
     <>

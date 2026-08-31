@@ -58,7 +58,7 @@ export default function AlbumPage() {
 
   return (
     <div className="pt-20 min-h-screen bg-zinc-950">
-      <Section className="bg-gradient-to-br from-black via-zinc-950 to-black !pb-8">
+      <Section className="bg-linear-to-br from-black via-zinc-950 to-black pb-8!">
         <Container>
           {/* Back Link */}
           <Link
@@ -101,7 +101,7 @@ export default function AlbumPage() {
 
       {/* Photo Grid */}
       {!loading && section && section.images.length > 0 && (
-        <Section className="bg-zinc-950 !pt-4">
+        <Section className="bg-zinc-950 pt-4!">
           <Container>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
               {section.images.map((image, index) => (
@@ -125,7 +125,7 @@ export default function AlbumPage() {
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300" />
                   {image.caption && (
-                    <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="absolute inset-x-0 bottom-0 p-3 bg-linear-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <p className="text-white text-sm font-medium line-clamp-2">
                         {image.caption}
                       </p>
@@ -140,7 +140,7 @@ export default function AlbumPage() {
 
       {/* Empty state */}
       {!loading && section && section.images.length === 0 && (
-        <Section className="bg-zinc-950 !pt-4">
+        <Section className="bg-zinc-950 pt-4!">
           <Container>
             <div className="text-center text-gray-500 py-12">
               <Camera className="h-16 w-16 mx-auto mb-4 opacity-50" />

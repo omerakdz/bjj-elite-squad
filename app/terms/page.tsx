@@ -7,7 +7,7 @@ import { FileText, AlertCircle, UserCheck, CreditCard, Ban, Scale } from "lucide
 
 export default function TermsPage() {
     return (
-        <div className="min-h-screen bg-gradient-to-b from-black via-zinc-950 to-black">
+        <div className="min-h-screen bg-linear-to-b from-black via-zinc-950 to-black">
             <Section className="pt-32 pb-20">
                 <Container>
                     <div className="max-w-4xl mx-auto">

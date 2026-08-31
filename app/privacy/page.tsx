@@ -9,7 +9,7 @@ const email = SITE_CONFIG.contact.email;
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-black via-zinc-950 to-black">
+    <div className="min-h-screen bg-linear-to-b from-black via-zinc-950 to-black">
       <Section className="pt-32 pb-20">
         <Container>
           <div className="max-w-4xl mx-auto">
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
               {/* Data Collection */}
               <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8">
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center shrink-0">
                     <Database className="h-6 w-6 text-red-500" />
                   </div>
                   <div>
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
               {/* Cookies */}
               <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8">
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center shrink-0">
                     <Cookie className="h-6 w-6 text-red-500" />
                   </div>
                   <div>
@@ -107,7 +107,7 @@ export default function PrivacyPage() {
               {/* Data Usage */}
               <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8">
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center shrink-0">
                     <Lock className="h-6 w-6 text-red-500" />
                   </div>
                   <div>
@@ -206,7 +206,7 @@ export default function PrivacyPage() {
               {/* Contact */}
               <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8">
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center shrink-0">
                     <Mail className="h-6 w-6 text-red-500" />
                   </div>
                   <div>

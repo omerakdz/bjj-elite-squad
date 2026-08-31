@@ -3,7 +3,7 @@ import { Section } from "@/components/Shared/Section";
 
 export default function Loading() {
     return (
-        <div className="min-h-screen bg-gradient-to-b from-black via-zinc-950 to-black flex items-center justify-center">
+        <div className="min-h-screen bg-linear-to-b from-black via-zinc-950 to-black flex items-center justify-center">
             <Section>
                 <Container>
                     <div className="text-center">
