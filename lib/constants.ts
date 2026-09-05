@@ -316,7 +316,7 @@ export const MEMBERSHIP_PLANS = [
   {
     id: "monthly",
     name: "Lidmaatschap",
-    price: "€40",
+    price: "€50",
     period: "per maand",
     description: "Volledige toegang tot alle trainingen",
     features: [
