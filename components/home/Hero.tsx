@@ -2,204 +2,51 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
-import { ArrowRight, Play } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { ArrowRight, CalendarDays } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
-import { useState, useEffect, useRef } from "react";
-import { TrainingBreakBanner } from "../Shared/TrainingBreakBanner";
+import { useEffect, useState } from "react";
 
 const HERO_IMAGES = [
-    "/images/group-photos/group-picture1.jpg",
-    "/images/group-photos/group2.jpeg",
-    "/images/group-photos/group1.jpeg",
-    "/images/group-photos/group3.jpeg",
+  "/images/group-photos/group-picture1.jpg",
+  "/images/group-photos/group2.jpeg",
+  "/images/group-photos/group1.jpeg",
 ];
 
 export function Hero() {
-    const [currentSlide, setCurrentSlide] = useState(0);
-    const [isMobile, setIsMobile] = useState(false);
-    const containerRef = useRef<HTMLDivElement>(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
 
-    // Check if mobile on mount
-    useEffect(() => {
-        const checkMobile = () => {
-            setIsMobile(window.innerWidth < 768);
-        };
-        checkMobile();
-        window.addEventListener('resize', checkMobile);
-        return () => window.removeEventListener('resize', checkMobile);
-    }, []);
+  useEffect(() => {
+    const interval = setInterval(() => setCurrentSlide((slide) => (slide + 1) % HERO_IMAGES.length), 6000);
+    return () => clearInterval(interval);
+  }, []);
 
-    // Parallax scroll effect - the image moves slower than the scroll
-    // Disable parallax on mobile to prevent over-zooming
-    const { scrollY } = useScroll();
-    const y = useTransform(scrollY, [0, 1000], isMobile ? [0, 0] : [0, 400]);
-    const scale = useTransform(scrollY, [0, 1000], isMobile ? [1, 1] : [1, 1.2]);
-    const opacity = useTransform(scrollY, [0, 600], [1, 0]);
+  return (
+    <section className="bg-black px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-24 lg:pt-14">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
+          <p className="mb-6 text-sm font-semibold uppercase tracking-[0.24em] text-red-500">Brazilian Jiu-Jitsu · Lier & Hoboken</p>
+          <h1 className="max-w-xl text-5xl font-bold leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-8xl">Train hard.<br /><span className="text-red-600">Stay humble.</span></h1>
+          <p className="mt-7 max-w-lg text-lg leading-8 text-zinc-400">{SITE_CONFIG.tagline}. Een sterke club voor beginners, wedstrijdvechters en iedereen die beter wil leren bewegen.</p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Link href="/contact" className="group inline-flex items-center justify-center gap-2 bg-red-600 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-red-700">Plan een proefles <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+            <Link href="/schedule" className="inline-flex items-center justify-center gap-2 border border-zinc-700 px-6 py-3.5 font-semibold text-white transition-colors hover:border-zinc-400"><CalendarDays className="h-4 w-4" /> Bekijk het schema</Link>
+          </div>
+          <div className="mt-12 flex gap-8 border-t border-zinc-800 pt-6 text-sm text-zinc-400"><span><strong className="mr-2 text-white">6×</strong> per week trainen</span><span><strong className="mr-2 text-white">30+</strong> actieve leden</span></div>
+        </motion.div>
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setCurrentSlide((prev) => (prev + 1) % HERO_IMAGES.length);
-        }, 5000); // Change image every 5 seconds
-
-        return () => clearInterval(interval);
-    }, []);
-
-    return (
-        <div ref={containerRef} className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
-            {/* Background Image with Parallax Effect */}
-            <motion.div
-                className="absolute inset-0 z-0"
-                style={{ y, scale }}
-            >
-                <AnimatePresence mode="wait">
-                    <motion.div
-                        key={currentSlide}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 1.5 }}
-                        className="absolute inset-0"
-                    >
-                        <Image
-                            src={HERO_IMAGES[currentSlide]}
-                            alt={`BJJ Elite Squad training - ${currentSlide === 0 ? 'Groepsfoto team' : currentSlide === 1 ? 'Team tijdens training' : currentSlide === 2 ? 'Groepsfoto academy' : 'Team event'}`}
-                            fill
-                            priority={currentSlide === 0} // Priority only for first image
-                            quality={85}
-                            sizes="100vw"
-                            className="object-cover"
-                            style={{
-                                objectPosition: isMobile ? 'center 30%' : 'center center'
-                            }}
-                        />
-                    </motion.div>
-                </AnimatePresence>
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black z-10" />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/60 z-10" />
+        <div className="relative min-h-[420px] overflow-hidden sm:min-h-[560px]">
+          <AnimatePresence mode="wait">
+            <motion.div key={currentSlide} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }} className="absolute inset-0">
+              <Image src={HERO_IMAGES[currentSlide]} alt="BJJ Elite Squad tijdens training" fill priority={currentSlide === 0} sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
             </motion.div>
-
-            {/* Content with fade on scroll */}
-            <motion.div
-                className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center"
-                style={{ opacity }}
-            >
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
-                >
-                    {/* Badge */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.2 }}
-                        className="inline-flex items-center space-x-2 bg-red-600/10 border border-red-600/20 rounded-full px-4 py-2 mb-8"
-                    >
-                        <div className="w-2 h-2 bg-red-600 rounded-full animate-pulse" />
-                        <span className="text-red-500 text-sm font-medium">
-                            Premium BJJ Training in Lier
-                        </span>
-                    </motion.div>
-
-                    {/* Main Heading */}
-                    <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3, duration: 0.8 }}
-                        className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight"
-                    >
-                        {SITE_CONFIG.name}
-                    </motion.h1>
-
-                    {/* Subtitle */}
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.4, duration: 0.8 }}
-                        className="text-xl md:text-2xl text-gray-400 mb-4 font-light tracking-wide"
-                    >
-                        {SITE_CONFIG.tagline}
-                    </motion.p>
-
-                    {/* Description */}
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.5, duration: 0.8 }}
-                        className="text-lg text-gray-500 mb-12 max-w-2xl mx-auto"
-                    >
-                        Train met de beste. Word sterker, technischer en mentaal onbreekbaar.
-                        Voor beginners tot gevorderden.
-                    </motion.p>
-
-                    {/* CTA Buttons */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.6, duration: 0.8 }}
-                        className="flex flex-col sm:flex-row items-center justify-center gap-4"
-                    >
-                        <Link
-                            href="/contact"
-                            className="group bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-200 hover:scale-105 flex items-center space-x-2 shadow-lg shadow-red-600/50"
-                        >
-                            <span>Start je gratis proefles</span>
-                            <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                        </Link>
-
-                        <Link
-                            href="/schedule"
-                            className="group bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-200 flex items-center space-x-2"
-                        >
-                            <Play className="h-5 w-5" />
-                            <span>Bekijk Schema</span>
-                        </Link>
-                    </motion.div>
-
-                    {/* Stats */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.8, duration: 0.8 }}
-                        className="grid grid-cols-3 gap-8 mt-20 max-w-3xl mx-auto"
-                    >
-                        <div className="text-center">
-                            <div className="text-3xl md:text-4xl font-bold text-white mb-2">5+</div>
-                            <div className="text-sm text-gray-400">Jaar Ervaring</div>
-                        </div>
-                        <div className="text-center">
-                            <div className="text-3xl md:text-4xl font-bold text-white mb-2">30+</div>
-                            <div className="text-sm text-gray-400">Actieve Members</div>
-                        </div>
-                        <div className="text-center">
-                            <div className="text-3xl md:text-4xl font-bold text-white mb-2">6x</div>
-                            <div className="text-sm text-gray-400">Per Week</div>
-                        </div>
-                    </motion.div>
-                </motion.div>
-            </motion.div>
-
-            {/* Scroll Indicator - also fades on scroll */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.2, duration: 0.8 }}
-                className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
-                style={{ opacity }}
-            >
-                <div className="flex flex-col items-center gap-2">
-                    <span className="text-gray-400 text-sm font-medium">Scroll voor meer</span>
-                    <div className="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
-                        <motion.div
-                            animate={{ y: [0, 12, 0] }}
-                            transition={{ duration: 1.5, repeat: Infinity }}
-                            className="w-1.5 h-2.5 bg-red-500 rounded-full"
-                        />
-                    </div>
-                </div>
-            </motion.div>
+          </AnimatePresence>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+          <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between border-l-2 border-red-600 pl-4"><p className="text-sm font-medium text-white">Iedereen begint ergens.</p><div className="flex gap-1.5">{HERO_IMAGES.map((_, index) => <span key={index} className={`h-1 w-7 ${index === currentSlide ? "bg-red-600" : "bg-white/40"}`} />)}</div></div>
         </div>
-    );
+      </div>
+    </section>
+  );
 }
+
+export default Hero;
