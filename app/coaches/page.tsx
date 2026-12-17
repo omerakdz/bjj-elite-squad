@@ -1,48 +1,30 @@
-"use client";
-
 import { COACHES } from "@/lib/constants";
 import { Container } from "@/components/Shared/Container";
-import { Section } from "@/components/Shared/Section";
-import { Heading } from "@/components/Shared/Heading";
-import { CoachesHero } from "@/components/coaches/CoachesHero";
+import { PageHeader } from "@/components/Shared/PageHeader";
+import { TrialBand } from "@/components/Shared/TrialBand";
 import { HeadCoachCard } from "@/components/coaches/HeadCoachCard";
 import { CoachCard } from "@/components/coaches/CoachCard";
 
 export default function CoachesPage() {
-    const headCoach = COACHES[0];
-    const assistantCoaches = COACHES.slice(1);
+    const [headCoach, ...assistantCoaches] = COACHES;
 
     return (
-        <div className="pt-20">
-            <CoachesHero />
-
-            <Section className="bg-zinc-950">
-                <Container>
-                    <Heading
-                        title="Hoofdcoach"
-                        subtitle="Onze Head Instructor"
-                        centered
-                        className="mb-12"
-                    />
-                    <HeadCoachCard coach={headCoach} />
-                </Container>
-            </Section>
-
-            <Section className="bg-black">
-                <Container>
-                    <Heading
-                        title="Assistent Coaches"
-                        subtitle="Onze toegewijde hulpcoaches"
-                        centered
-                        className="mb-12"
-                    />
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                        {assistantCoaches.map((coach, index) => (
-                            <CoachCard key={coach.id} coach={coach} index={index} />
-                        ))}
-                    </div>
-                </Container>
-            </Section>
-        </div>
+        <>
+            <PageHeader title="Coaches" image="gi">
+                <p>Van je eerste breakfall tot je volgende band.</p>
+            </PageHeader>
+            <Container className="py-20 md:py-28">
+                <HeadCoachCard coach={headCoach} />
+                <h2 className="display mt-28 mb-10 text-[clamp(2.6rem,9vw,9rem)]">
+                    Assistent-coaches
+                </h2>
+                <div className="grid gap-x-6 gap-y-16 md:grid-cols-3">
+                    {assistantCoaches.map((coach) => (
+                        <CoachCard key={coach.id} coach={coach} />
+                    ))}
+                </div>
+            </Container>
+            <TrialBand />
+        </>
     );
 }

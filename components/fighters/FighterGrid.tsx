@@ -1,9 +1,9 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { FighterCard } from "./FighterCard";
 import { Fighter } from "@/types";
 
 interface FighterGridProps {
     fighters: Fighter[];
+    isLoading: boolean;
     currentPage: number;
     totalPages: number;
     gridRef: React.RefObject<HTMLDivElement | null>;
@@ -13,8 +13,11 @@ interface FighterGridProps {
     onDelete: (fighterId: number, fighterName: string, e: React.MouseEvent) => void;
 }
 
+const GRID = "grid grid-cols-2 gap-x-3 gap-y-12 md:grid-cols-3 lg:grid-cols-4";
+
 export function FighterGrid({
     fighters,
+    isLoading,
     currentPage,
     totalPages,
     gridRef,
@@ -24,57 +27,51 @@ export function FighterGrid({
     onDelete,
 }: FighterGridProps) {
     return (
-        <>
-            <div
-                ref={gridRef}
-                className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 min-h-[600px] md:min-h-[800px]"
-            >
-                {fighters.map((fighter, index) => (
-                    <FighterCard
-                        key={`${fighter.id}-${currentPage}`}
-                        fighter={fighter}
-                        index={index}
-                        onClick={() => onFighterClick(fighter)}
-                        isAdminMode={isAdminMode}
-                        onDelete={(e) => onDelete(fighter.id, fighter.name, e)}
-                    />
-                ))}
-            </div>
-
-            {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-2 md:gap-4 mt-8 md:mt-12">
-                    <button
-                        onClick={() => onPageChange(Math.max(0, currentPage - 1))}
-                        disabled={currentPage === 0}
-                        className="p-2 md:p-3 rounded-full bg-zinc-900 border border-zinc-800 hover:border-red-600/50 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-zinc-800 transition-all duration-200"
-                    >
-                        <ChevronLeft className="h-5 w-5 md:h-6 md:w-6 text-white" />
-                    </button>
-
-                    <div className="flex items-center gap-2">
-                        {Array.from({ length: totalPages }).map((_, i) => (
-                            <button
-                                key={i}
-                                onClick={() => onPageChange(i)}
-                                className={`w-2 h-2 md:w-3 md:h-3 rounded-full transition-all duration-200 ${i === currentPage
-                                    ? "bg-red-600 w-6 md:w-8"
-                                    : "bg-zinc-700 hover:bg-zinc-600"
-                                    }`}
-                            />
+        <div ref={gridRef}>
+            {fighters.length > 0 ? (
+                <ul className={GRID}>
+                    {fighters.map((fighter) => (
+                        <FighterCard
+                            key={fighter.id}
+                            fighter={fighter}
+                            isAdminMode={isAdminMode}
+                            onEdit={() => onFighterClick(fighter)}
+                            onDelete={(e) => onDelete(fighter.id, fighter.name, e)}
+                        />
+                    ))}
+                </ul>
+            ) : isLoading ? (
+                <div role="status">
+                    <p className="sr-only">Laden...</p>
+                    <div className={GRID}>
+                        {Array.from({ length: 8 }, (_, i) => (
+                            <div key={i} className="aspect-[4/5] bg-mat" />
                         ))}
                     </div>
-
-                    <button
-                        onClick={() =>
-                            onPageChange(Math.min(totalPages - 1, currentPage + 1))
-                        }
-                        disabled={currentPage === totalPages - 1}
-                        className="p-2 md:p-3 rounded-full bg-zinc-900 border border-zinc-800 hover:border-red-600/50 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-zinc-800 transition-all duration-200"
-                    >
-                        <ChevronRight className="h-5 w-5 md:h-6 md:w-6 text-white" />
-                    </button>
                 </div>
+            ) : (
+                <p className="py-10 text-lg">
+                    We kunnen de vechters nu niet tonen. Probeer het later opnieuw.
+                </p>
             )}
-        </>
+
+            {totalPages > 1 && (
+                <nav aria-label="Pagina's" className="mt-14 flex flex-wrap gap-2">
+                    {Array.from({ length: totalPages }, (_, i) => (
+                        <button
+                            key={i}
+                            onClick={() => onPageChange(i)}
+                            aria-label={`Pagina ${i + 1}`}
+                            aria-current={i === currentPage ? "page" : undefined}
+                            className={`size-12 cursor-pointer border border-white/40 font-bold transition-colors ${
+                                i === currentPage ? "bg-white text-black" : "hover:border-white"
+                            }`}
+                        >
+                            {i + 1}
+                        </button>
+                    ))}
+                </nav>
+            )}
+        </div>
     );
 }

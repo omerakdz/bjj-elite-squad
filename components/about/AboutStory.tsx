@@ -1,38 +1,39 @@
 import Image from "next/image";
+import { SITE_CONFIG } from "@/lib/constants";
+import { Container } from "@/components/Shared/Container";
 
 export function AboutStory() {
     return (
-        <section className="mx-auto max-w-6xl px-6 py-24">
-            <div className="grid gap-12 md:grid-cols-2 items-center">
-                <div>
-                    <h2 className="mb-6 text-4xl font-bold">Ons Verhaal</h2>
-                    <p className="leading-8 text-zinc-400">
-                        Onze academy is opgericht met één duidelijke missie: een plek
-                        creëren waar zowel beginners als ervaren sporters zich kunnen
-                        ontwikkelen. Iedereen is welkom, ongeacht leeftijd, ervaring of
-                        doelstelling.
-                        <br />
-                        <br />
-                        Of je nu traint voor wedstrijden, zelfverdediging, een betere
-                        conditie of gewoon omdat je de sport leuk vindt, je maakt deel uit
-                        van een hechte en respectvolle gemeenschap waarin we elkaar elke
-                        training helpen groeien.
+        <Container className="py-20 md:py-28">
+            <div className="grid gap-8 lg:grid-cols-12">
+                <h2 className="display text-[clamp(4rem,9vw,9rem)] lg:col-span-6">
+                    Sinds
+                    <br />
+                    {SITE_CONFIG.foundedYear}
+                </h2>
+                <div className="max-w-2xl space-y-5 text-lg md:text-xl lg:col-span-6 lg:self-end">
+                    <p>
+                        We begonnen de club omdat we een plek wilden waar beginners en
+                        ervaren sporters samen beter worden. Iedereen is welkom, ongeacht
+                        leeftijd, ervaring of doel.
+                    </p>
+                    <p>
+                        Je traint voor wedstrijden, voor zelfverdediging, voor je conditie,
+                        of gewoon omdat je de sport leuk vindt. Op de mat maakt dat geen
+                        verschil: je helpt elkaar elke training verder.
                     </p>
                 </div>
-
-                <div className="relative flex justify-center">
-                    <div className="relative w-full max-w-md">
-                        <Image
-                            src="/images/bjj-elite-squad-logo.jpg"
-                            alt="BJJ Elite Squad - Brazilian Jiu-Jitsu academy logo Lier en Antwerpen"
-                            width={500}
-                            height={500}
-                            className="rounded-2xl shadow-2xl shadow-red-900/20"
-                            sizes="(max-width: 768px) 100vw, 500px"
-                        />
-                    </div>
-                </div>
             </div>
-        </section>
+            <div className="photo-host roll-out mt-14 overflow-clip md:mt-20">
+                <Image
+                    src="/images/group-photos/group-picture1.jpg"
+                    alt="Het team van BJJ Elite Squad naast elkaar op de mat"
+                    width={3024}
+                    height={1102}
+                    sizes="(max-width: 640px) 200vw, 100vw"
+                    className="photo aspect-[4/3] w-full object-cover sm:aspect-[2.74/1]"
+                />
+            </div>
+        </Container>
     );
 }

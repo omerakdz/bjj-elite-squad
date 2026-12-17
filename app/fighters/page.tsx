@@ -1,25 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { Plus } from "lucide-react";
 import { Container } from "@/components/Shared/Container";
-import { Section } from "@/components/Shared/Section";
-import { Heading } from "@/components/Shared/Heading";
+import { PageHeader } from "@/components/Shared/PageHeader";
+import { TrialBand } from "@/components/Shared/TrialBand";
 import { EditFighterModal } from "@/components/EditFighterModal";
 import { AddFighterModal } from "@/components/AddFighterModal";
 import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
-import { FightersHero } from "@/components/fighters/FightersHero";
-import { AdminInfoBanner } from "@/components/fighters/AdminInfoBanner";
 import { CategorySelector } from "@/components/fighters/CategorySelector";
 import { FighterGrid } from "@/components/fighters/FighterGrid";
-import { FighterStats } from "@/components/fighters/FighterStats";
-import { FightersCTA } from "@/components/fighters/FightersCTA";
 import { useFighters } from "@/hooks/useFighters";
 import { usePagination } from "@/hooks/usePagination";
 import { useAdmin } from "@/contexts/AdminContext";
 import { Fighter } from "@/types";
 
-const FIGHTERS_PER_PAGE = 6;
+const FIGHTERS_PER_PAGE = 12;
 
 export default function FightersPage() {
     const [category, setCategory] = useState<"kids" | "adults">("adults");
@@ -32,7 +27,7 @@ export default function FightersPage() {
     } | null>(null);
 
     const { isAdminMode } = useAdmin();
-    const { fighters, saveFighter, deleteFighter, reloadCategory } =
+    const { fighters, isLoading, saveFighter, deleteFighter, reloadCategory } =
         useFighters(category);
 
     const pagination = usePagination<Fighter>({
@@ -73,7 +68,7 @@ export default function FightersPage() {
     };
 
     return (
-        <div className="pt-20">
+        <>
             <EditFighterModal
                 fighter={selectedFighter}
                 isOpen={isModalOpen}
@@ -101,46 +96,39 @@ export default function FightersPage() {
                 />
             )}
 
-            <FightersHero />
+            <PageHeader title="Vechters" image="podium" imagePosition="55% 0%">
+                <p>
+                    Van lokale toernooien tot internationale kampioenschappen: zij komen uit
+                    voor BJJ Elite Squad.
+                </p>
+            </PageHeader>
 
-            {isAdminMode && <AdminInfoBanner />}
+            <Container className="py-16 md:py-24">
+                <CategorySelector
+                    category={category}
+                    onCategoryChange={handleCategoryChange}
+                />
 
-            <Section className="bg-black">
-                <Container>
-                    <CategorySelector
-                        category={category}
-                        onCategoryChange={handleCategoryChange}
-                    />
+                {isAdminMode && (
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 bg-mat p-5">
+                        <p>
+                            <strong>Trainermodus.</strong> Je kunt vechters toevoegen, bewerken
+                            en verwijderen.
+                        </p>
+                        <button onClick={() => setIsAddModalOpen(true)} className="btn btn-red">
+                            Vechter toevoegen
+                        </button>
+                    </div>
+                )}
 
-                    {isAdminMode && (
-                        <div className="flex justify-center mb-6">
-                            <button
-                                onClick={() => setIsAddModalOpen(true)}
-                                className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 hover:scale-105"
-                            >
-                                <Plus className="h-5 w-5" />
-                                Nieuwe Fighter Toevoegen
-                            </button>
-                        </div>
-                    )}
+                <h2 className="sr-only">
+                    {category === "kids" ? "Vechters jonger dan 16" : "Vechters van 16 jaar en ouder"}
+                </h2>
 
-                    <Heading
-                        title={
-                            category === "kids"
-                                ? "Jonge Kampioenen (16-)"
-                                : "Elite Vechters (16+)"
-                        }
-                        subtitle={
-                            category === "kids"
-                                ? "Onze toekomstige sterren"
-                                : "Onze competitie warriors"
-                        }
-                        centered
-                        className="mb-8 md:mb-12"
-                    />
-
+                <div className="mt-10">
                     <FighterGrid
                         fighters={paginatedFighters}
+                        isLoading={isLoading}
                         currentPage={pagination.currentPage}
                         totalPages={totalPages}
                         gridRef={pagination.gridRef}
@@ -149,12 +137,10 @@ export default function FightersPage() {
                         isAdminMode={isAdminMode}
                         onDelete={handleDeleteFighter}
                     />
+                </div>
+            </Container>
 
-                    <FighterStats />
-                </Container>
-            </Section>
-
-            <FightersCTA />
-        </div>
+            <TrialBand />
+        </>
     );
 }

@@ -3,8 +3,6 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { Container } from "@/components/Shared/Container";
-import { Section } from "@/components/Shared/Section";
-import { AlertTriangle, Home, RefreshCw } from "lucide-react";
 
 export default function Error({
     error,
@@ -19,67 +17,31 @@ export default function Error({
     }, [error]);
 
     return (
-        <div className="min-h-screen bg-linear-to-b from-black via-zinc-950 to-black flex items-center justify-center">
-            <Section>
-                <Container>
-                    <div className="text-center max-w-2xl mx-auto">
-                        {/* Error Icon */}
-                        <div className="mb-8 flex justify-center">
-                            <div className="w-24 h-24 bg-red-600/20 rounded-full flex items-center justify-center">
-                                <AlertTriangle className="h-12 w-12 text-red-500" />
-                            </div>
-                        </div>
+        <Container className="pt-36 pb-20 md:pt-44">
+            <h1 className="display text-7xl md:text-9xl">Er ging iets mis</h1>
+            <p className="mt-6 max-w-xl text-lg">
+                De pagina kon niet worden geladen. Probeer het opnieuw, of{" "}
+                <Link href="/contact" className="link">
+                    laat het ons weten
+                </Link>{" "}
+                als het blijft gebeuren.
+            </p>
 
-                        {/* Message */}
-                        <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-                            Er ging iets mis
-                        </h1>
-                        <p className="text-xl text-gray-400 mb-8">
-                            We hebben een onverwachte fout gedetecteerd. Probeer de pagina opnieuw te laden.
-                        </p>
+            {process.env.NODE_ENV === "development" && (
+                <p className="mt-8 bg-mat p-5 text-sm break-all">
+                    {error.message}
+                    {error.digest && ` (${error.digest})`}
+                </p>
+            )}
 
-                        {/* Error Details (only in development) */}
-                        {process.env.NODE_ENV === "development" && (
-                            <div className="mb-8 p-4 bg-zinc-900 border border-zinc-800 rounded-lg text-left">
-                                <p className="text-sm text-red-400 font-mono break-all">
-                                    {error.message}
-                                </p>
-                                {error.digest && (
-                                    <p className="text-xs text-gray-500 mt-2">
-                                        Error ID: {error.digest}
-                                    </p>
-                                )}
-                            </div>
-                        )}
-
-                        {/* Action Buttons */}
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <button
-                                onClick={reset}
-                                className="inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors"
-                            >
-                                <RefreshCw className="h-5 w-5" />
-                                Probeer Opnieuw
-                            </button>
-                            <Link
-                                href="/"
-                                className="inline-flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors"
-                            >
-                                <Home className="h-5 w-5" />
-                                Terug naar Home
-                            </Link>
-                        </div>
-
-                        {/* Help Text */}
-                        <p className="mt-12 text-sm text-gray-500">
-                            Blijft het probleem zich voordoen?{" "}
-                            <Link href="/contact" className="text-red-500 hover:text-red-400">
-                                Neem contact met ons op
-                            </Link>
-                        </p>
-                    </div>
-                </Container>
-            </Section>
-        </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+                <button onClick={reset} className="btn btn-red">
+                    Opnieuw proberen
+                </button>
+                <Link href="/" className="link py-2">
+                    Naar de homepage
+                </Link>
+            </div>
+        </Container>
     );
 }

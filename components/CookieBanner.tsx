@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { Cookie, X } from "lucide-react";
 import Link from "next/link";
 import { initGA, disableGA } from "@/lib/analytics";
 
@@ -38,69 +36,31 @@ export function CookieBanner() {
     disableGA();
   };
 
-  if (!isClient) return null;
+  if (!isClient || !showBanner) return null;
 
   return (
-    <AnimatePresence>
-      {showBanner && (
-        <motion.div
-          initial={{ y: 100, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 100, opacity: 0 }}
-          className="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6"
-        >
-          <div className="max-w-6xl mx-auto bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden">
-            <div className="flex flex-col md:flex-row items-start md:items-center gap-4 p-6">
-              {/* Icon */}
-              <div className="flex-shrink-0">
-                <div className="w-12 h-12 bg-red-600/20 rounded-full flex items-center justify-center">
-                  <Cookie className="h-6 w-6 text-red-500" />
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="flex-1 space-y-2">
-                <h3 className="text-lg font-bold text-white">
-                  Cookie Instellingen
-                </h3>
-                <p className="text-sm text-gray-400">
-                  Wij gebruiken cookies en Google Analytics om je ervaring te verbeteren en onze website te analyseren.
-                  Door te accepteren, ga je akkoord met:
-                </p>
-                <ul className="text-sm text-gray-400 list-disc list-inside space-y-1 ml-2">
-                  <li>Lokale opslag voor voorkeuren (admin modus, cookie keuze)</li>
-                  <li>Google Analytics voor bezoekersstatistieken (geanonimiseerd)</li>
-                </ul>
-                <p className="text-sm text-gray-400">
-                  <Link
-                    href="/privacy"
-                    className="text-red-500 hover:text-red-400 underline"
-                  >
-                    Lees meer in ons privacybeleid
-                  </Link>
-                  .
-                </p>
-              </div>
-
-              {/* Actions */}
-              <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-                <button
-                  onClick={handleDecline}
-                  className="px-6 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-white rounded-lg font-medium transition-colors text-sm"
-                >
-                  Weigeren
-                </button>
-                <button
-                  onClick={handleAccept}
-                  className="px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors text-sm"
-                >
-                  Accepteren
-                </button>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <section
+      aria-label="Cookies"
+      className="fixed inset-x-0 bottom-0 z-50 border-t-[3px] border-white bg-black"
+    >
+      <div className="mx-auto flex max-w-[1360px] flex-col gap-4 px-5 py-5 sm:px-8 md:flex-row md:items-center md:justify-between">
+        <p className="max-w-3xl text-sm">
+          We bewaren je voorkeuren in je browser en willen graag met Google Analytics
+          geanonimiseerde bezoekcijfers bijhouden. Dat laatste doen we alleen als je het goed
+          vindt.{" "}
+          <Link href="/privacy" className="font-semibold underline underline-offset-4">
+            Privacybeleid
+          </Link>
+        </p>
+        <div className="flex shrink-0 gap-3">
+          <button onClick={handleDecline} className="btn btn-line min-h-12 flex-1">
+            Weigeren
+          </button>
+          <button onClick={handleAccept} className="btn btn-line min-h-12 flex-1">
+            Accepteren
+          </button>
+        </div>
+      </div>
+    </section>
   );
 }

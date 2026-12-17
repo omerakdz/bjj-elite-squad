@@ -1,23 +1,20 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Shield } from "lucide-react";
 import { SITE_CONFIG, NAVIGATION } from "@/lib/constants";
 import { MobileMenu } from "./MobileMenu";
 import { useAdmin } from "@/contexts/AdminContext";
-import { TrainingBreakBanner } from "../Shared/TrainingBreakBanner";
+import { useToday } from "@/hooks/useNow";
 
 export function Navbar() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const [mounted, setMounted] = useState(false);
     const pathname = usePathname();
     const { isAdminMode, setIsAdminMode } = useAdmin();
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+    const isClient = useToday() !== null;
+    const showAdmin = isClient && isAdminMode;
 
     const handleAdminLogout = () => {
         setIsAdminMode(false);
@@ -25,83 +22,60 @@ export function Navbar() {
     };
 
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-white/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-20">
-                    {/* Logo */}
-                    <Link href="/" className="flex items-center space-x-3 group shrink-0">
-                        <div className="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-red-600/20 group-hover:ring-red-600/40 transition-all">
-                            <img
-                                src="/images/bjj-elite-squad-logo.jpg"
-                                alt="BJJ Elite Squad Logo"
-                                className="w-full h-full object-cover"
-                            />
-                        </div>
-                        <div className="flex flex-col">
-                            <span className="text-2xl font-bold text-white tracking-tight">
-                                {SITE_CONFIG.name}
-                            </span>
-                            <span className="text-xs text-gray-400 tracking-wide">
-                                Elite Training
-                            </span>
-                        </div>
-                    </Link>
+        <nav aria-label="Hoofdnavigatie" className="fixed inset-x-0 top-0 z-50 bg-black">
+            <div className="mx-auto flex h-20 max-w-[1680px] items-center justify-between gap-3 px-5 sm:px-8 lg:px-12">
+                <Link href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+                    <Image src="/images/logo.svg" alt="" width={60} height={60} unoptimized className="size-12 sm:size-15" />
+                    <span className="display text-[min(1.7rem,6.6vw)] whitespace-nowrap">{SITE_CONFIG.name}</span>
+                </Link>
 
-                    {/* Desktop Navigation */}
-                    <div className="hidden md:flex items-center space-x-1">
-                        {NAVIGATION.map((item) => (
+                <div className="hidden items-center gap-7 xl:flex">
+                    {NAVIGATION.filter((item) => item.href !== "/").map((item) => {
+                        const isActive =
+                            pathname === item.href || pathname.startsWith(`${item.href}/`);
+                        return (
                             <Link
                                 key={item.name}
                                 href={item.href}
-                                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${pathname === item.href
-                                    ? "bg-red-600 text-white"
-                                    : "text-gray-300 hover:text-white hover:bg-white/5"
-                                    }`}
+                                aria-current={isActive ? "page" : undefined}
+                                className="nav-link"
                             >
                                 {item.name}
                             </Link>
-                        ))}
-                    </div>
-
-                    {/* CTA Button Desktop + Admin Badge */}
-                    <div className="hidden md:flex items-center gap-3">
-                        {mounted && isAdminMode && (
-                            <button
-                                onClick={handleAdminLogout}
-                                className="flex items-center gap-1.5 bg-green-600/20 border border-green-600/30 hover:bg-green-600/30 text-green-400 px-2.5 py-1.5 rounded-md font-medium transition-all duration-200 text-xs shrink-0"
-                            >
-                                <Shield className="h-3 w-3" />
-                                Trainer
-                            </button>
-                        )}
-                        <Link
-                            href="/contact"
-                            className="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-lg font-semibold transition-all duration-200 hover:scale-105 shrink-0"
+                        );
+                    })}
+                    {showAdmin && (
+                        <button
+                            onClick={handleAdminLogout}
+                            className="cursor-pointer text-sm font-semibold underline"
                         >
-                            Gratis Proefles
-                        </Link>
-                    </div>
-
-                    {/* Mobile Menu Button */}
-                    <button
-                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        className="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors"
-                        aria-label="Toggle menu"
-                    >
-                        {mobileMenuOpen ? (
-                            <X className="h-6 w-6" />
-                        ) : (
-                            <Menu className="h-6 w-6" />
-                        )}
-                    </button>
+                            Trainer uitloggen
+                        </button>
+                    )}
+                    <Link href="/contact" className="btn btn-red min-h-12 text-[0.95rem] whitespace-nowrap">
+                        Gratis proefles
+                    </Link>
                 </div>
+
+                <button
+                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    className="wide min-h-11 cursor-pointer px-2 xl:hidden"
+                    aria-expanded={mobileMenuOpen}
+                    aria-controls="mobiel-menu"
+                >
+                    {mobileMenuOpen ? "Sluiten" : "Menu"}
+                </button>
             </div>
 
-            {/* Mobile Menu */}
+            {/* Fills up with belt red while you scroll down the page. */}
+            <div className="h-[3px] bg-line" aria-hidden="true">
+                <div className="progress h-full bg-belt" />
+            </div>
+
             <MobileMenu
                 isOpen={mobileMenuOpen}
                 onClose={() => setMobileMenuOpen(false)}
-                isAdminMode={mounted && isAdminMode}
+                isAdminMode={showAdmin}
                 onAdminLogout={handleAdminLogout}
             />
         </nav>

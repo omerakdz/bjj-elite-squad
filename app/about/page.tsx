@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 import { generateMetadata as genMeta } from "@/lib/seo";
-import { AboutHero } from "@/components/about/AboutHero";
+import { PageHeader } from "@/components/Shared/PageHeader";
+import { TrialBand } from "@/components/Shared/TrialBand";
 import { AboutStory } from "@/components/about/AboutStory";
 import { AboutPhilosophy } from "@/components/about/AboutPhilosophy";
-import { AboutCTA } from "@/components/about/AboutCTA";
 
 export const metadata: Metadata = genMeta({
     title: "Over Ons - Onze Missie en Filosofie",
@@ -19,11 +19,16 @@ export const metadata: Metadata = genMeta({
 
 export default function AboutPage() {
     return (
-        <main>
-            <AboutHero />
+        <>
+            <PageHeader title="De club" image="band" imagePosition="50% 35%">
+                <p>
+                    BJJ Elite Squad is een club voor Brazilian Jiu-Jitsu, No-Gi en Freestyle
+                    Wrestling in Mortsel.
+                </p>
+            </PageHeader>
             <AboutStory />
             <AboutPhilosophy />
-            <AboutCTA />
-        </main>
+            <TrialBand />
+        </>
     );
 }

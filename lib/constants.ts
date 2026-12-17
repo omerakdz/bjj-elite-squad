@@ -44,7 +44,7 @@ export const SITE_CONFIG = {
     "MMA",
     "Martial Arts",
     "Wrestling",
-    "Jiu-Jitsu Lier",
+    "Jiu-Jitsu Mortsel",
     "Jiu-Jitsu Antwerpen",
     "BJJ Belgium",
     "Vechtsport Antwerpen",
@@ -62,7 +62,7 @@ export const NAVIGATION = [
   { name: "Disciplines", href: "/programs" },
   { name: "Schema", href: "/schedule" },
   { name: "Coaches", href: "/coaches" },
-  { name: "Onze Vechters", href: "/fighters" },
+  { name: "Onze vechters", href: "/fighters" },
   { name: "Galerij", href: "/gallery" },
   { name: "Lidmaatschap", href: "/membership" },
   { name: "Contact", href: "/contact" },
@@ -71,66 +71,84 @@ export const NAVIGATION = [
 export const DISCIPLINES = [
   {
     id: "gi",
+    image: "/images/action/gi.jpg",
+    imageAlt: "Khamzat en een leerling in gi vechten om de grip",
+    imagePosition: "50% 40%",
     title: "Gi Jiu-Jitsu",
-    subtitle: "Traditioneel Brazilian Jiu-Jitsu met kimono",
+    subtitle: "Met kimono",
     description:
-      "Focus op techniek, grips en discipline. Leer de traditionele kunst van Brazilian Jiu-Jitsu met de gi (kimono). Perfecte basis voor alle grappling disciplines.",
+      "In de gi gebruik je de kimono om grip te krijgen en je tegenstander te controleren. Het tempo ligt lager, dus techniek telt zwaarder.",
     features: [
-      "Technische precision",
-      "Grip fighting & control",
-      "Klassieke BJJ technieken",
-      "Belt progression systeem",
+      "Grips zetten en breken",
+      "Controle en posities",
+      "Klassieke BJJ-technieken",
+      "Doorgroeien via het bandensysteem",
     ],
-    forWho:
-      "Perfect voor beginners en gevorderden die de fundamenten willen beheersen",
-    icon: "gi",
-    color: "blue",
+    forWho: "Voor beginners en gevorderden die een stevige technische basis willen.",
   },
   {
     id: "nogi",
+    image: "/images/action/mat.jpg",
+    imageAlt: "Twee leden zitten tussen twee rondes op de mat",
+    imagePosition: "60% 50%",
     title: "No-Gi Jiu-Jitsu",
-    subtitle: "Sneller, explosiever, MMA-gericht",
+    subtitle: "Zonder kimono",
     description:
-      "BJJ zonder kimono - sneller tempo, meer dynamisch. Focus op body control, wrestling en submissions. Essentieel voor MMA fighters.",
+      "Zonder kimono valt de stof weg om vast te houden. Alles draait om lichaamscontrole, worstelen en submissions, in een hoger tempo.",
     features: [
-      "Hoog tempo & dynamisch",
-      "Wrestling integration",
-      "Body lock control",
-      "MMA applicable",
+      "Bodylocks en lichaamscontrole",
+      "Worstelen binnen het grappling",
+      "Submissions vanuit beweging",
+      "Bruikbaar in MMA",
     ],
-    forWho:
-      "Ideaal voor fighters, atleten en iedereen die snel wil leren vechten",
-    icon: "nogi",
-    color: "red",
+    forWho: "Voor wie graag snel traint of MMA wil doen.",
   },
   {
     id: "wrestling",
+    image: "/images/action/takedown.jpg",
+    imageAlt: "Een takedown tijdens de training",
+    imagePosition: "50% 8%",
     title: "Freestyle Wrestling",
-    subtitle: "Explosieve takedowns & grappling base",
+    subtitle: "Van staand naar de grond",
     description:
-      "Bouw een sterke grappling foundation met freestyle wrestling. Focus op takedowns, explosiviteit en top control.",
+      "Worstelen leert je het gevecht naar de grond te brengen en daar bovenop te blijven. Verwacht stevige conditietraining.",
     features: [
-      "Explosive takedowns",
-      "Superior conditioning",
-      "Dominant top position",
-      "Mental toughness",
+      "Takedowns inzetten en verdedigen",
+      "Bovenop blijven",
+      "Explosiviteit",
+      "Conditie",
     ],
-    forWho:
-      "Voor atleten die hun takedown game en fysieke conditie naar een hoger niveau willen",
-    icon: "wrestling",
-    color: "gold",
+    forWho: "Voor wie sterker wil worden in takedowns en conditie.",
   },
 ];
 
-export const SCHEDULE = [
+export interface Session {
+  time: string;
+  type: string;
+  /** Used by the filter above the schedule. */
+  tags: string[];
+  level: string;
+  location: string;
+  address: string;
+}
+
+export const SCHEDULE: { day: string; sessions: Session[] }[] = [
   {
     day: "Maandag",
     sessions: [
       {
         time: "19:00 - 20:30",
+        type: "Gi Jiu-Jitsu",
+        tags: ["Gi"],
+        level: "Alle niveaus",
+        location: "Mortsel",
+        address: "Krijgsbaan 118, 2640 Mortsel",
+      },
+      {
+        time: "19:00 - 20:30",
         type: "Boxing",
-        level: "All Levels",
-        coach: "Coach",
+        tags: ["Boxing"],
+        level: "Alle niveaus",
         location: "Mortsel",
         address: "Krijgsbaan 118, 2640 Mortsel",
       },
@@ -142,8 +160,8 @@ export const SCHEDULE = [
       {
         time: "17:00 - 18:30",
         type: "MMA",
-        level: "All Levels",
-        coach: "Coach",
+        tags: ["MMA"],
+        level: "Alle niveaus",
         location: "Mortsel",
         address: "Krijgsbaan 118, 2640 Mortsel",
       },
@@ -154,9 +172,9 @@ export const SCHEDULE = [
     sessions: [
       {
         time: "19:00 - 20:30",
-        type: "Wrestling + Grappling",
-        level: "All Levels",
-        coach: "Coach",
+        type: "Gi Jiu-Jitsu + Wrestling",
+        tags: ["Gi", "Wrestling"],
+        level: "Alle niveaus",
         location: "Mortsel",
         address: "Krijgsbaan 118, 2640 Mortsel",
       },
@@ -176,16 +194,16 @@ export const SCHEDULE = [
       {
         time: "12:00 - 13:30",
         type: "Boxing",
-        level: "All Levels",
-        coach: "Coach",
+        tags: ["Boxing"],
+        level: "Alle niveaus",
         location: "Mortsel",
         address: "Krijgsbaan 118, 2640 Mortsel",
       },
       {
         time: "14:00 - 15:30",
-        type: "Wrestling + Grappling",
-        level: "All Levels",
-        coach: "Coach",
+        type: "No-Gi Jiu-Jitsu + Wrestling",
+        tags: ["No-Gi", "Wrestling"],
+        level: "Alle niveaus",
         location: "Mortsel",
         address: "Krijgsbaan 118, 2640 Mortsel",
       },
@@ -197,8 +215,8 @@ export const SCHEDULE = [
       {
         time: "16:00 - 18:00",
         type: "MMA",
-        level: "All Levels",
-        coach: "Coach",
+        tags: ["MMA"],
+        level: "Alle niveaus",
         location: "Mortsel",
         address: "Krijgsbaan 118, 2640 Mortsel",
       },
@@ -213,14 +231,14 @@ export const COACHES = [
     belt: "Brown Belt",
     years: "20+ jaar ervaring",
     specialization: "Gi/No-Gi Jiu-Jitsu + Wrestling",
-    bio: "Met 10 jaar wrestling achtergrond en talloze wedstrijden, brengt Khamzat nu al 10 jaar zijn expertise naar Jiu-Jitsu. Hij is zeer actief op zowel nationaal als internationaal niveau en combineert zijn wrestling power met technische BJJ precision. Een gedreven coach die zijn passie voor competitie deelt met zijn studenten.",
+    bio: "Met 10 jaar wrestling achtergrond en talloze wedstrijden, brengt Khamzat nu al 10 jaar zijn expertise naar Jiu-Jitsu. Hij is zeer actief op zowel nationaal als internationaal niveau en combineert de kracht van het worstelen met de techniek van BJJ.",
     achievements: [
       "3x Belgian champion Gi & No-Gi",
       "Pan European 2018 Gi en NoGi champion",
-      "AGF European Championships NoGi champion  ",
-      "first place AJP Paris open",
-      "first place IBJJF London Open",
-      "third place NAGA",
+      "AGF European Championships NoGi champion",
+      "First place AJP Paris open",
+      "First place IBJJF London Open",
+      "Third place NAGA",
     ],
     image: "/images/coaches/Khamzat2.jpeg",
   },
@@ -254,7 +272,7 @@ export const COACHES = [
     name: "Artur Aroian",
     belt: "Blue Belt",
     years: "4 jaar ervaring",
-    specialization: "Gi/No-Gi Jiu-Jitsu  + Judo",
+    specialization: "Gi/No-Gi Jiu-Jitsu + Judo",
     bio: "Hulpcoach en toegewijde student met 4 jaar ervaring in Gi/No-Gi Jiu-Jitsu en Judo, altijd gemotiveerd om te leren en anderen te helpen op de mat.",
     achievements: [],
     image: "/images/coaches/Artur1.jpeg",
@@ -327,7 +345,7 @@ export const MEMBERSHIP_PLANS = [
       "Maandelijks opzegbaar",
     ],
     popular: true,
-    cta: "Word Lid",
+    cta: "Word lid",
   },
   {
     id: "trial",
@@ -343,7 +361,7 @@ export const MEMBERSHIP_PLANS = [
       "Geen verplichtingen",
     ],
     popular: false,
-    cta: "Plan Nu",
+    cta: "Plan je proefles",
   },
 ];
 

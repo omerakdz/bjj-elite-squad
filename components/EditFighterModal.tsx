@@ -116,7 +116,7 @@ export function EditFighterModal({
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={onClose}
-                        className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50"
+                        className="fixed inset-0 bg-black/80 z-50"
                     />
 
                     {/* Modal */}
@@ -125,14 +125,14 @@ export function EditFighterModal({
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto"
+                            className="bg-mat border border-line rounded-[2px] w-full max-w-md max-h-[90vh] overflow-y-auto"
                         >
                             {/* Header */}
-                            <div className="flex items-center justify-between p-6 border-b border-zinc-800">
-                                <h2 className="text-2xl font-bold text-white">Bewerk Profiel</h2>
+                            <div className="flex items-center justify-between p-6 border-b border-line">
+                                <h2 className="display text-3xl">Bewerk Profiel</h2>
                                 <button
                                     onClick={onClose}
-                                    className="text-gray-400 hover:text-white transition-colors"
+                                    className="text-steel hover:text-white transition-colors"
                                 >
                                     <X className="h-6 w-6" />
                                 </button>
@@ -143,12 +143,12 @@ export function EditFighterModal({
                                 <form onSubmit={handleSubmit} className="space-y-4">
                                     {/* Image Upload */}
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-400 mb-2">
+                                        <label className="block text-sm font-medium text-steel mb-2">
                                             Foto
                                         </label>
                                         <div className="flex items-center gap-4">
                                             {imagePreview && (
-                                                <div className="w-24 h-24 rounded-lg overflow-hidden border-2 border-zinc-700">
+                                                <div className="w-24 h-24 rounded-[2px] overflow-hidden border-2 border-[#777]">
                                                     <img
                                                         src={imagePreview}
                                                         alt="Preview"
@@ -156,9 +156,9 @@ export function EditFighterModal({
                                                     />
                                                 </div>
                                             )}
-                                            <label className="flex-1 flex flex-col items-center justify-center px-4 py-6 bg-zinc-800 border-2 border-dashed border-zinc-700 rounded-lg cursor-pointer hover:border-red-600/50 transition-colors">
-                                                <Upload className="h-8 w-8 text-gray-400 mb-2" />
-                                                <span className="text-sm text-gray-400">
+                                            <label className="flex-1 flex flex-col items-center justify-center px-4 py-6 bg-black border-2 border-dashed border-[#777] rounded-[2px] cursor-pointer hover:border-white transition-colors">
+                                                <Upload className="h-8 w-8 text-steel mb-2" />
+                                                <span className="text-sm text-steel">
                                                     Klik om foto te uploaden
                                                 </span>
                                                 <input
@@ -173,28 +173,28 @@ export function EditFighterModal({
 
                                     {/* Name */}
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-400 mb-2">
+                                        <label className="block text-sm font-medium text-steel mb-2">
                                             Naam
                                         </label>
                                         <input
                                             type="text"
                                             value={formData.name || ""}
                                             onChange={(e) => handleInputChange("name", e.target.value)}
-                                            className="w-full px-4 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white focus:outline-none focus:border-red-600"
+                                            className="w-full px-4 py-2 bg-black border border-[#777] rounded-[2px] text-white focus:border-white"
                                             required
                                         />
                                     </div>
 
                                     {/* Age */}
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-400 mb-2">
+                                        <label className="block text-sm font-medium text-steel mb-2">
                                             Leeftijd
                                         </label>
                                         <input
                                             type="number"
                                             value={formData.age || ""}
                                             onChange={(e) => handleInputChange("age", parseInt(e.target.value))}
-                                            className="w-full px-4 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white focus:outline-none focus:border-red-600"
+                                            className="w-full px-4 py-2 bg-black border border-[#777] rounded-[2px] text-white focus:border-white"
                                             required
                                             min="1"
                                             max="100"
@@ -203,13 +203,13 @@ export function EditFighterModal({
 
                                     {/* Belt */}
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-400 mb-2">
+                                        <label className="block text-sm font-medium text-steel mb-2">
                                             Belt
                                         </label>
                                         <select
                                             value={formData.belt || ""}
                                             onChange={(e) => handleInputChange("belt", e.target.value)}
-                                            className="w-full px-4 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white focus:outline-none focus:border-red-600"
+                                            className="w-full px-4 py-2 bg-black border border-[#777] rounded-[2px] text-white focus:border-white"
                                             required
                                         >
                                             {beltOptions.map((belt) => (
@@ -222,7 +222,7 @@ export function EditFighterModal({
 
                                     {/* Weight Class */}
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-400 mb-2">
+                                        <label className="block text-sm font-medium text-steel mb-2">
                                             Gewichtsklasse
                                         </label>
                                         <input
@@ -230,20 +230,20 @@ export function EditFighterModal({
                                             value={formData.weightClass || ""}
                                             onChange={(e) => handleInputChange("weightClass", e.target.value)}
                                             placeholder="bijv. 70kg"
-                                            className="w-full px-4 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white focus:outline-none focus:border-red-600"
+                                            className="w-full px-4 py-2 bg-black border border-[#777] rounded-[2px] text-white focus:border-white"
                                             required
                                         />
                                     </div>
 
                                     {/* Specialty */}
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-400 mb-2">
+                                        <label className="block text-sm font-medium text-steel mb-2">
                                             Specialiteit
                                         </label>
                                         <select
                                             value={formData.specialty || ""}
                                             onChange={(e) => handleInputChange("specialty", e.target.value)}
-                                            className="w-full px-4 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white focus:outline-none focus:border-red-600"
+                                            className="w-full px-4 py-2 bg-black border border-[#777] rounded-[2px] text-white focus:border-white"
                                             required
                                         >
                                             <option value="Gi">Gi</option>
@@ -253,7 +253,7 @@ export function EditFighterModal({
                                     </div>
 
                                     {error && (
-                                        <div className="flex items-center gap-2 text-red-500 text-sm bg-red-500/10 border border-red-500/20 rounded-lg p-3">
+                                        <div className="flex items-center gap-2 text-[#ff5a5f] text-sm bg-mat border border-belt rounded-[2px] p-3">
                                             <AlertCircle className="h-4 w-4 shrink-0" />
                                             <span>{error}</span>
                                         </div>
@@ -264,14 +264,14 @@ export function EditFighterModal({
                                         <button
                                             type="button"
                                             onClick={onClose}
-                                            className="flex-1 bg-zinc-800 hover:bg-zinc-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
+                                            className="flex-1 bg-line hover:bg-[#444] text-white font-semibold px-6 py-3 rounded-[2px] transition-colors"
                                             disabled={isUploading}
                                         >
                                             Annuleer
                                         </button>
                                         <button
                                             type="submit"
-                                            className="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors flex items-center justify-center gap-2"
+                                            className="flex-1 bg-belt hover:bg-belt-dark text-white font-semibold px-6 py-3 rounded-[2px] transition-colors flex items-center justify-center gap-2"
                                             disabled={isUploading}
                                         >
                                             {isUploading ? (

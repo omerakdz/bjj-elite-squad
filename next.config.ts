@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Pin the root: a lockfile higher up (e.g. in the user folder) otherwise makes
+  // Turbopack resolve packages from the wrong directory and hang.
+  turbopack: {
+    root: __dirname,
+  },
+
   images: {
     remotePatterns: [
       {

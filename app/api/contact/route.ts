@@ -207,14 +207,10 @@ export async function POST(request: NextRequest) {
                         }
                         
                         <div style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-radius: 8px; padding: 25px; margin: 30px 0;">
-                          <h3 style="margin: 0 0 15px 0; color: #ffffff; font-size: 18px;">📍 Onze Locaties</h3>
-                          <div style="margin-bottom: 15px;">
-                            <p style="margin: 0 0 5px 0; color: #f1f5f9; font-size: 15px; font-weight: 600;">Lier</p>
-                            <p style="margin: 0; color: #cbd5e1; font-size: 14px;">Kesselsesteenweg 87, 2500 Lier</p>
-                          </div>
+                          <h3 style="margin: 0 0 15px 0; color: #ffffff; font-size: 18px;">📍 Onze locatie</h3>
                           <div>
-                            <p style="margin: 0 0 5px 0; color: #f1f5f9; font-size: 15px; font-weight: 600;">Hoboken</p>
-                            <p style="margin: 0; color: #cbd5e1; font-size: 14px;">Stenenbrug 26, 2660 Hoboken</p>
+                            <p style="margin: 0 0 5px 0; color: #f1f5f9; font-size: 15px; font-weight: 600;">Mortsel</p>
+                            <p style="margin: 0; color: #cbd5e1; font-size: 14px;">Krijgsbaan 118, 2640 Mortsel</p>
                           </div>
                         </div>
                         
@@ -241,7 +237,7 @@ export async function POST(request: NextRequest) {
                       <td style="background-color: #18181b; padding: 30px; text-align: center;">
                         <p style="margin: 0 0 10px 0; color: #ffffff; font-size: 14px; font-weight: 600;">BJJ ELITE SQUAD</p>
                         <p style="margin: 0 0 15px 0; color: #a1a1aa; font-size: 12px;">Brazilian Jiu-Jitsu • Wrestling • No-Gi</p>
-                        <p style="margin: 0 0 5px 0; color: #71717a; font-size: 12px;">Lier • Hoboken</p>
+                        <p style="margin: 0 0 5px 0; color: #71717a; font-size: 12px;">Mortsel</p>
                         <p style="margin: 0; color: #71717a; font-size: 12px;">© ${new Date().getFullYear()} BJJ Elite Squad. Alle rechten voorbehouden.</p>
                       </td>
                     </tr>

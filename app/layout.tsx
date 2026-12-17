@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -13,9 +13,10 @@ import {
   generateWebSiteSchema
 } from "@/lib/seo";
 
-const inter = Inter({
-  variable: "--font-inter",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap", // Font loading optimization
   preload: true,
 });
@@ -76,7 +77,7 @@ export default function RootLayout({
   const webSiteSchema = generateWebSiteSchema();
 
   return (
-    <html lang="nl" className="dark">
+    <html lang="nl" className={archivo.variable} data-scroll-behavior="smooth">
       <head>
         {/* Structured Data */}
         <script
@@ -98,11 +99,17 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.variable} antialiased bg-black text-white`}>
+      <body className="overflow-x-clip bg-black text-white antialiased">
+        <a
+          href="#inhoud"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:p-4 focus:text-black"
+        >
+          Naar de inhoud
+        </a>
         <AdminProvider>
           <GoogleAnalytics />
           <Navbar />
-          <main className="min-h-screen">
+          <main id="inhoud" className="min-h-[70vh]">
             {children}
           </main>
           <Footer />

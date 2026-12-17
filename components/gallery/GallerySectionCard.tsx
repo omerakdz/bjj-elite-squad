@@ -1,87 +1,60 @@
-import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { Images, Trash2, ArrowRight } from "lucide-react";
-import type { GalleryImage, GallerySection } from "@/types";
+import type { GallerySection } from "@/types";
 
 interface GallerySectionCardProps {
     section: GallerySection;
-    index: number;
     isAdminMode: boolean;
     onDelete: (sectionId: number, sectionTitle: string) => void;
 }
 
 export function GallerySectionCard({
     section,
-    index,
     isAdminMode,
     onDelete,
 }: GallerySectionCardProps) {
-    const firstFourImages = section.images.slice(0, 4);
-    const remainingCount = Math.max(0, section.images.length - 4);
+    const count = section.images.length;
+    // One or two photos are usually wide group shots, so they get more room.
+    const tile = count === 1
+        ? "col-span-2 aspect-[3/2] sm:col-span-3"
+        : count === 2
+            ? "aspect-square sm:col-span-2 sm:aspect-[3/2]"
+            : "aspect-[4/5]";
 
     return (
-        <motion.div
-            key={section.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1, duration: 0.5 }}
-            viewport={{ once: true }}
-            className="group bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden hover:border-red-600/50 transition-all duration-300"
-        >
-            <div className="p-6">
-                <div className="flex items-start justify-between mb-4">
-                    <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                            <Images className="h-5 w-5 text-red-500" />
-                            <h3 className="text-xl font-bold text-white">{section.title}</h3>
-                        </div>
-                        {section.description && (
-                            <p className="text-gray-400 text-sm">{section.description}</p>
-                        )}
-                    </div>
-                    {isAdminMode && (
-                        <button
-                            onClick={() => onDelete(section.id, section.title)}
-                            className="p-2 bg-red-600 hover:bg-red-700 rounded-lg transition-colors"
-                        >
-                            <Trash2 className="h-4 w-4 text-white" />
-                        </button>
-                    )}
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 mb-4">
-                    {firstFourImages.map((image, imgIndex) => (
-                        <div
-                            key={image.id}
-                            className="relative aspect-square bg-zinc-800 rounded-lg overflow-hidden"
-                        >
-                            <Image
-                                src={image.image_url}
-                                alt={image.caption || `Foto ${imgIndex + 1}`}
-                                fill
-                                className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                sizes="(max-width: 768px) 50vw, 25vw"
-                            />
-                            {imgIndex === 3 && remainingCount > 0 && (
-                                <div className="absolute inset-0 bg-black/70 flex items-center justify-center">
-                                    <span className="text-white text-2xl font-bold">
-                                        +{remainingCount}
-                                    </span>
-                                </div>
-                            )}
-                        </div>
-                    ))}
-                </div>
-
-                <Link
-                    href={`/gallery/${section.id}`}
-                    className="flex items-center justify-center gap-2 w-full bg-red-600 hover:bg-red-700 text-white px-4 py-3 rounded-lg font-semibold transition-all duration-200 hover:scale-105"
-                >
-                    Bekijk Album
-                    <ArrowRight className="h-5 w-5" />
+        <li className="photo-host grid gap-x-10 gap-y-6 border-b border-line py-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+                <h2 className="display text-5xl md:text-7xl">
+                    <Link href={`/gallery/${section.id}`}>
+                        {section.title}
+                    </Link>
+                </h2>
+                {section.description && <p className="mt-3 text-steel">{section.description}</p>}
+                <Link href={`/gallery/${section.id}`} className="link mt-4 inline-block py-2">
+                    {count === 1 ? "Bekijk de foto" : `Bekijk alle ${count} foto's`}
                 </Link>
+                {isAdminMode && (
+                    <button
+                        onClick={() => onDelete(section.id, section.title)}
+                        className="mt-2 block cursor-pointer py-1 text-sm font-semibold text-[#ff5a5f] underline"
+                    >
+                        Album verwijderen
+                    </button>
+                )}
             </div>
-        </motion.div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:col-span-8">
+                {section.images.slice(0, 4).map((image, index) => (
+                    <div key={image.id} className={`relative overflow-clip bg-mat ${tile}`}>
+                        <Image
+                            src={image.image_url}
+                            alt={image.caption || `${section.title.trim()}, foto ${index + 1}`}
+                            fill
+                            className="photo object-cover"
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 75vw, 45vw"
+                        />
+                    </div>
+                ))}
+            </div>
+        </li>
     );
 }

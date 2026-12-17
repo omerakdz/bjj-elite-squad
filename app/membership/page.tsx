@@ -1,72 +1,78 @@
-"use client";
-
-import { motion } from "motion/react";
-import { useState } from "react";
+import Link from "next/link";
 import { FAQ, MEMBERSHIP_PLANS } from "@/lib/constants";
 import { Container } from "@/components/Shared/Container";
-import { Section } from "@/components/Shared/Section";
-import { Heading } from "@/components/Shared/Heading";
-import { MembershipCard } from "@/components/MemberShip";
-import { MembershipHero } from "@/components/membership/MembershipHero";
-import { BenefitsSection } from "@/components/membership/BenefitsSection";
-import { FaqSection } from "@/components/membership/FaqSection";
+import { PageHeader } from "@/components/Shared/PageHeader";
 
 export default function MembershipPage() {
-    const [openFaq, setOpenFaq] = useState<number | null>(null);
-
     return (
-        <div className="pt-20">
-            <MembershipHero />
+        <>
+            <PageHeader title="Lidmaatschap" image="mat" imagePosition="60% 45%">
+                <p>Eén prijs voor alle trainingen. Je kunt elke maand opzeggen.</p>
+            </PageHeader>
 
-            <Section className="bg-zinc-950">
-                <Container>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                        {MEMBERSHIP_PLANS.map((plan, index) => (
-                            <motion.div
-                                key={plan.id}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.1, duration: 0.5 }}
-                                viewport={{ once: true }}
+            <Container className="grid gap-3 py-16 md:py-24 lg:grid-cols-[3fr_2fr]">
+                {MEMBERSHIP_PLANS.map((plan) => (
+                    <section
+                        key={plan.id}
+                        className={`flex flex-col overflow-clip p-6 sm:p-10 ${
+                            plan.popular ? "bg-white text-black" : "bg-mat"
+                        }`}
+                    >
+                        <h2 className="text-xl font-bold">{plan.name}</h2>
+                        <p className="mt-6">
+                            <span
+                                className={`display block ${
+                                    plan.popular
+                                        ? "text-[clamp(9rem,27vw,26rem)]"
+                                        : "text-[clamp(5.5rem,13vw,13rem)]"
+                                }`}
                             >
-                                <MembershipCard
-                                    name={plan.name}
-                                    price={plan.price}
-                                    period={plan.period}
-                                    description={plan.description}
-                                    features={plan.features}
-                                    popular={plan.popular}
-                                    cta={plan.cta}
-                                    index={index}
-                                />
-                            </motion.div>
+                                {plan.price}
+                            </span>
+                            <span className="mt-3 block text-lg font-semibold">{plan.period}</span>
+                        </p>
+                        <p className="mt-6 text-lg">{plan.description}</p>
+                        <ul className="mt-6 mb-10 border-t border-current/30">
+                            {plan.features.map((feature) => (
+                                <li key={feature} className="border-b border-current/30 py-3">
+                                    {feature}
+                                </li>
+                            ))}
+                        </ul>
+                        <Link
+                            href="/contact"
+                            className={`btn mt-auto self-start ${
+                                plan.popular
+                                    ? "btn-red text-white [--tip-text:white] [--tip:black]"
+                                    : "btn-line"
+                            }`}
+                        >
+                            {plan.cta}
+                        </Link>
+                    </section>
+                ))}
+            </Container>
+
+            <section className="bg-mat">
+                <Container className="grid gap-10 py-20 md:py-28 lg:grid-cols-12">
+                    <h2 className="display text-7xl md:text-8xl lg:col-span-4">
+                        Vragen
+                        <br />
+                        vooraf
+                    </h2>
+                    <dl className="lg:col-span-8">
+                        {FAQ.map((item) => (
+                            <div
+                                key={item.question}
+                                className="grid gap-x-8 gap-y-2 border-t border-line py-6 md:grid-cols-2"
+                            >
+                                <dt className="text-xl font-bold">{item.question}</dt>
+                                <dd className="text-white/85">{item.answer}</dd>
+                            </div>
                         ))}
-                    </div>
+                    </dl>
                 </Container>
-            </Section>
-
-            <Section className="bg-black">
-                <Container>
-                    <Heading
-                        title="Wat je krijgt"
-                        subtitle="Alle voordelen van je membership"
-                        centered
-                        className="mb-16"
-                    />
-                    <BenefitsSection />
-                </Container>
-            </Section>
-
-            <Section className="bg-zinc-950">
-                <Container>
-                    <Heading title="Veelgestelde Vragen" centered className="mb-12" />
-                    <FaqSection
-                        faqItems={FAQ}
-                        openFaq={openFaq}
-                        onToggleFaq={setOpenFaq}
-                    />
-                </Container>
-            </Section>
-        </div>
+            </section>
+        </>
     );
 }

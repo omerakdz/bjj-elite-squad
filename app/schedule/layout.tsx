@@ -2,15 +2,14 @@ import { Metadata } from "next";
 import { generateMetadata as genMeta } from "@/lib/seo";
 
 export const metadata: Metadata = genMeta({
-    title: "Trainingsschema - Lier & Hoboken",
+    title: "Trainingsschema - Mortsel",
     description:
-        "Bekijk ons complete trainingsschema. Train op 2 locaties: Lier en Hoboken. Gi, No-Gi, Kids classes en Open Mat sessies voor alle niveaus. Flexibel schema.",
+        "Bekijk ons trainingsschema in Mortsel: Gi, No-Gi, Wrestling, Boxing en MMA voor alle niveaus.",
     path: "/schedule",
     keywords: [
-        "BJJ trainingsschema Lier",
+        "BJJ trainingsschema Mortsel",
         "Jiu-Jitsu trainingstijden Antwerpen",
-        "BJJ Hoboken",
-        "Open Mat Lier",
+        "Vechtsport Mortsel",
         "Kids BJJ training",
     ],
 });

@@ -1,13 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Plus } from "lucide-react";
 import { Container } from "@/components/Shared/Container";
-import { Section } from "@/components/Shared/Section";
+import { PageHeader } from "@/components/Shared/PageHeader";
 import { useAdmin } from "@/contexts/AdminContext";
 import { AddGallerySectionModal } from "@/components/AddGallerySectionModal";
 import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
-import { GalleryHero } from "@/components/gallery/GalleryHero";
 import { GallerySectionCard } from "@/components/gallery/GallerySectionCard";
 import { useGallery } from "@/hooks/useGallery";
 
@@ -39,16 +37,8 @@ export default function GalleryPage() {
         fetchSections();
     };
 
-    if (loading) {
-        return (
-            <div className="pt-20 min-h-screen flex items-center justify-center">
-                <p className="text-gray-400">Laden...</p>
-            </div>
-        );
-    }
-
     return (
-        <div className="pt-20">
+        <>
             <AddGallerySectionModal
                 isOpen={showAddModal}
                 onClose={() => setShowAddModal(false)}
@@ -64,43 +54,36 @@ export default function GalleryPage() {
                 />
             )}
 
-            <GalleryHero />
+            <PageHeader title="Galerij" image="duel" imagePosition="50% 12%">
+                <p>Foto&apos;s van trainingen, wedstrijden en het team.</p>
+            </PageHeader>
 
-            <Section className="bg-zinc-950">
-                <Container>
-                    {isAdminMode && (
-                        <div className="flex justify-center mb-8">
-                            <button
-                                onClick={() => setShowAddModal(true)}
-                                className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 hover:scale-105"
-                            >
-                                <Plus className="h-5 w-5" />
-                                Nieuwe Sectie Toevoegen
-                            </button>
-                        </div>
-                    )}
+            <Container className="py-12 md:py-20">
+                {isAdminMode && (
+                    <button onClick={() => setShowAddModal(true)} className="btn btn-red mb-8">
+                        Album toevoegen
+                    </button>
+                )}
 
-                    {sections.length === 0 ? (
-                        <div className="text-center py-16">
-                            <p className="text-gray-400 text-lg">
-                                Er zijn nog geen gallerij secties.
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {sections.map((section, index) => (
-                                <GallerySectionCard
-                                    key={section.id}
-                                    section={section}
-                                    index={index}
-                                    isAdminMode={isAdminMode}
-                                    onDelete={handleDeleteSection}
-                                />
-                            ))}
-                        </div>
-                    )}
-                </Container>
-            </Section>
-        </div>
+                {loading ? (
+                    <p role="status" className="py-10">
+                        Laden...
+                    </p>
+                ) : sections.length === 0 ? (
+                    <p className="py-10 text-lg">Er zijn nog geen albums.</p>
+                ) : (
+                    <ul>
+                        {sections.map((section) => (
+                            <GallerySectionCard
+                                key={section.id}
+                                section={section}
+                                isAdminMode={isAdminMode}
+                                onDelete={handleDeleteSection}
+                            />
+                        ))}
+                    </ul>
+                )}
+            </Container>
+        </>
     );
 }

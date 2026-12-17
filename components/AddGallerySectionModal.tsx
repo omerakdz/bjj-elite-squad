@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { X, Plus, Upload, Loader2, Trash2 } from "lucide-react";
+import { X, Plus, Upload, Loader2 } from "lucide-react";
 import { motion } from "motion/react";
 import { useAdmin } from "@/contexts/AdminContext";
 import { debugLog } from "@/components/DebugLogger";
@@ -275,7 +275,7 @@ export function AddGallerySectionModal({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50"
+        className="fixed inset-0 bg-black/80 z-50"
       />
 
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -283,15 +283,15 @@ export function AddGallerySectionModal({
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+          className="bg-mat border border-line rounded-[2px] w-full max-w-2xl max-h-[90vh] overflow-y-auto"
         >
-          <div className="flex items-center justify-between p-6 border-b border-zinc-800">
-            <h2 className="text-2xl font-bold text-white">
+          <div className="flex items-center justify-between p-6 border-b border-line">
+            <h2 className="display text-3xl">
               Nieuwe Galerij Sectie
             </h2>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-white transition-colors"
+              className="text-steel hover:text-white transition-colors"
             >
               <X className="h-6 w-6" />
             </button>
@@ -301,7 +301,7 @@ export function AddGallerySectionModal({
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Title */}
               <div>
-                <label className="block text-sm font-medium text-gray-400 mb-2">
+                <label className="block text-sm font-medium text-steel mb-2">
                   Titel *
                 </label>
                 <input
@@ -309,14 +309,14 @@ export function AddGallerySectionModal({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="bijv. Training Sessie 2024"
-                  className="w-full px-4 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white focus:outline-none focus:border-red-600"
+                  className="w-full px-4 py-2 bg-black border border-[#777] rounded-[2px] text-white focus:border-white"
                   required
                 />
               </div>
 
               {/* Description */}
               <div>
-                <label className="block text-sm font-medium text-gray-400 mb-2">
+                <label className="block text-sm font-medium text-steel mb-2">
                   Beschrijving (optioneel)
                 </label>
                 <textarea
@@ -324,35 +324,35 @@ export function AddGallerySectionModal({
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Beschrijving van deze galerij..."
                   rows={3}
-                  className="w-full px-4 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white focus:outline-none focus:border-red-600"
+                  className="w-full px-4 py-2 bg-black border border-[#777] rounded-[2px] text-white focus:border-white"
                 />
               </div>
 
               {/* Image Upload */}
               <div>
-                <label className="block text-sm font-medium text-gray-400 mb-2">
+                <label className="block text-sm font-medium text-steel mb-2">
                   Foto's * (meerdere selecteren mogelijk)
                 </label>
-                <label className={`flex flex-col items-center justify-center px-4 py-8 bg-zinc-800 border-2 border-dashed border-zinc-700 rounded-lg transition-colors ${isCompressing ? 'cursor-wait opacity-50' : 'cursor-pointer hover:border-red-600/50'
+                <label className={`flex flex-col items-center justify-center px-4 py-8 bg-black border-2 border-dashed border-[#777] rounded-[2px] transition-colors ${isCompressing ? 'cursor-wait opacity-50' : 'cursor-pointer hover:border-white'
                   }`}>
                   {isCompressing ? (
                     <>
-                      <Loader2 className="h-12 w-12 text-red-500 mb-3 animate-spin" />
-                      <span className="text-sm text-gray-400 text-center">
+                      <Loader2 className="h-12 w-12 text-[#ff5a5f] mb-3 animate-spin" />
+                      <span className="text-sm text-steel text-center">
                         Foto's comprimeren...
                         <br />
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs text-steel">
                           Dit kan even duren voor grote foto's
                         </span>
                       </span>
                     </>
                   ) : (
                     <>
-                      <Upload className="h-12 w-12 text-gray-400 mb-3" />
-                      <span className="text-sm text-gray-400 text-center">
+                      <Upload className="h-12 w-12 text-steel mb-3" />
+                      <span className="text-sm text-steel text-center">
                         Klik om foto's te uploaden
                         <br />
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs text-steel">
                           Foto's worden automatisch geoptimaliseerd
                         </span>
                       </span>
@@ -377,12 +377,12 @@ export function AddGallerySectionModal({
                       <img
                         src={preview}
                         alt={`Preview ${index + 1}`}
-                        className="w-full h-24 object-cover rounded-lg border-2 border-zinc-700"
+                        className="w-full h-24 object-cover rounded-[2px] border-2 border-[#777]"
                       />
                       <button
                         type="button"
                         onClick={() => removeImage(index)}
-                        className="absolute top-1 right-1 bg-red-600 hover:bg-red-700 p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="absolute top-1 right-1 bg-belt hover:bg-belt-dark p-1 rounded-[2px] opacity-0 group-hover:opacity-100 transition-opacity"
                       >
                         <X className="h-3 w-3 text-white" />
                       </button>
@@ -392,7 +392,7 @@ export function AddGallerySectionModal({
               )}
 
               {error && (
-                <div className="text-red-500 text-sm bg-red-500/10 border border-red-500/20 rounded-lg p-3">
+                <div className="text-[#ff5a5f] text-sm bg-mat border border-belt rounded-[2px] p-3">
                   {error}
                 </div>
               )}
@@ -402,14 +402,14 @@ export function AddGallerySectionModal({
                   type="button"
                   onClick={onClose}
                   disabled={isUploading || isCompressing}
-                  className="flex-1 bg-zinc-800 hover:bg-zinc-700 disabled:opacity-50 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
+                  className="flex-1 bg-line hover:bg-[#444] disabled:opacity-50 text-white font-semibold px-6 py-3 rounded-[2px] transition-colors"
                 >
                   Annuleer
                 </button>
                 <button
                   type="submit"
                   disabled={isUploading || isCompressing || imageFiles.length === 0}
-                  className="flex-1 bg-red-600 hover:bg-red-700 disabled:bg-zinc-700 disabled:cursor-not-allowed text-white font-semibold px-6 py-3 rounded-lg transition-colors flex items-center justify-center gap-2"
+                  className="flex-1 bg-belt hover:bg-belt-dark disabled:bg-[#555] disabled:cursor-not-allowed text-white font-semibold px-6 py-3 rounded-[2px] transition-colors flex items-center justify-center gap-2"
                 >
                   {isCompressing ? (
                     <>

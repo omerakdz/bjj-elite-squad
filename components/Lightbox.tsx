@@ -55,7 +55,7 @@ export function Lightbox({ images, currentIndex, onClose, onNavigate, captions }
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm"
+                className="fixed inset-0 z-50 bg-black/95"
                 onClick={onClose}
             >
                 {/* Header */}
@@ -79,7 +79,7 @@ export function Lightbox({ images, currentIndex, onClose, onNavigate, captions }
                                     e.stopPropagation();
                                     toggleZoom();
                                 }}
-                                className="p-2 md:p-3 bg-white/10 hover:bg-white/20 rounded-full transition-colors"
+                                className="p-2 md:p-3 bg-white/10 hover:bg-white/20 rounded-[2px] transition-colors"
                                 aria-label={isZoomed ? "Zoom uit" : "Zoom in"}
                             >
                                 {isZoomed ? (
@@ -95,7 +95,7 @@ export function Lightbox({ images, currentIndex, onClose, onNavigate, captions }
                                     e.stopPropagation();
                                     onClose();
                                 }}
-                                className="p-2 md:p-3 bg-white/10 hover:bg-white/20 rounded-full transition-colors"
+                                className="p-2 md:p-3 bg-white/10 hover:bg-white/20 rounded-[2px] transition-colors"
                                 aria-label="Sluiten"
                             >
                                 <X className="h-5 w-5 md:h-6 md:w-6 text-white" />
@@ -140,7 +140,7 @@ export function Lightbox({ images, currentIndex, onClose, onNavigate, captions }
                                 e.stopPropagation();
                                 goToPrevious();
                             }}
-                            className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 p-2 md:p-4 bg-white/10 hover:bg-white/20 rounded-full transition-all duration-200 z-50 group"
+                            className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 p-2 md:p-4 bg-white/10 hover:bg-white/20 rounded-[2px] transition-all duration-200 z-50 group"
                             aria-label="Vorige foto"
                         >
                             <ChevronLeft className="h-6 w-6 md:h-8 md:w-8 text-white group-hover:scale-110 transition-transform" />
@@ -151,7 +151,7 @@ export function Lightbox({ images, currentIndex, onClose, onNavigate, captions }
                                 e.stopPropagation();
                                 goToNext();
                             }}
-                            className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 p-2 md:p-4 bg-white/10 hover:bg-white/20 rounded-full transition-all duration-200 z-50 group"
+                            className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 p-2 md:p-4 bg-white/10 hover:bg-white/20 rounded-[2px] transition-all duration-200 z-50 group"
                             aria-label="Volgende foto"
                         >
                             <ChevronRight className="h-6 w-6 md:h-8 md:w-8 text-white group-hover:scale-110 transition-transform" />
@@ -184,8 +184,8 @@ export function Lightbox({ images, currentIndex, onClose, onNavigate, captions }
                                             onNavigate(actualIndex);
                                             setIsZoomed(false);
                                         }}
-                                        className={`flex-shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden border-2 transition-all duration-200 ${actualIndex === currentIndex
-                                            ? "border-red-500 scale-110 shadow-lg shadow-red-500/50"
+                                        className={`flex-shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-[2px] overflow-hidden border-2 transition-all duration-200 ${actualIndex === currentIndex
+                                            ? "border-white"
                                             : "border-white/20 hover:border-white/40 opacity-60 hover:opacity-100"
                                             }`}
                                     >
@@ -203,7 +203,7 @@ export function Lightbox({ images, currentIndex, onClose, onNavigate, captions }
 
                 {/* Keyboard Hints */}
                 <div className="hidden md:block absolute bottom-4 left-4 z-50">
-                    <div className="bg-black/60 rounded-lg px-3 py-2 text-xs text-gray-300 space-y-1">
+                    <div className="bg-black/60 rounded-[2px] px-3 py-2 text-xs text-gray-300 space-y-1">
                         <div>← → Navigeren</div>
                         <div>ESC Sluiten</div>
                     </div>
